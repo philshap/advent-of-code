@@ -1,7 +1,10 @@
 package advent2024;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -13,8 +16,19 @@ public class Day23 extends Day {
     super(23);
   }
 
-  record Node(String node) {
+  static <T> Set<T> union(Collection<T> s1, Collection<T> s2) {
+    var set = new HashSet<>(s1);
+    set.addAll(s2);
+    return set;
+  }
 
+  static <T> Set<T> intersection(Collection<T> s1, Collection<T> s2) {
+    var set = new HashSet<>(s1);
+    set.retainAll(s2);
+    return set;
+  }
+
+  record Node(String node) {
     boolean isT() {
       return node.charAt(0) == 't';
     }
@@ -34,13 +48,36 @@ public class Day23 extends Day {
       return network;
     }
 
-    List<Set<Node>> collectSets(Node node) {
+    List<Set<Node>> collectTriplets(Node node) {
       return map.get(node).stream()
                 .flatMap(n1 -> map.get(n1).stream()
                                   .filter(n2 -> map.get(n2).contains(node))
                                   .map(n2 -> Set.of(node, n1, n2)))
                 .distinct()
                 .toList();
+    }
+
+    // Use Bron–Kerbosch algorithm to find all maximal cliques in the graph.
+    void findCliques(Set<Node> result, Set<Node> possible, Set<Node> excluded, List<Set<Node>> results) {
+      if (possible.isEmpty() && excluded.isEmpty()) {
+        results.add(result);
+      }
+      var iterPossible = new HashSet<>(possible);
+      var iterExcluded = new HashSet<>(excluded);
+      for (Node node : possible) {
+        findCliques(union(result, Set.of(node)),
+                    intersection(iterPossible, map.get(node)),
+                    intersection(iterExcluded, map.get(node)),
+                    results);
+        iterPossible.remove(node);
+        iterExcluded.add(node);
+      }
+    }
+
+    List<Set<Node>> findCliques() {
+      List<Set<Node>> result = new ArrayList<>();
+      findCliques(Set.of(), map.keySet(), Set.of(), result);
+      return result;
     }
   }
 
@@ -50,14 +87,17 @@ public class Day23 extends Day {
     Set<Set<Node>> sets =
         network.map.keySet().stream()
                    .filter(Node::isT)
-                   .flatMap(node -> network.collectSets(node).stream())
+                   .flatMap(node -> network.collectTriplets(node).stream())
                    .collect(Collectors.toSet());
     return String.valueOf(sets.size());
   }
 
   @Override
   String part2() {
-    return "";
+    Set<Node> largest = Network.fromData(data)
+                               .findCliques().stream()
+                               .max(Comparator.comparingInt(Set::size)).orElseThrow();
+    return largest.stream().map(Node::node).sorted().collect(Collectors.joining(","));
   }
 
   public static void main(String[] args) {
@@ -99,6 +139,7 @@ public class Day23 extends Day {
             td-yn""";
       }
     };
-    System.out.println(day.part1());
+    System.out.println(day.part1().equals("7"));
+    System.out.println(day.part2().equals("co,de,ka,ta"));
   }
 }
