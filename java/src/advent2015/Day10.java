@@ -11,10 +11,9 @@ public class Day10 extends Day {
     StringBuilder buf = new StringBuilder();
     char digit = 0;
     int count = 0;
-    for (int index = 0; index < sequence.length(); index++) {
-      char ch = sequence.charAt(index);
+    for (char ch : sequence.toCharArray()) {
       if (digit != ch) {
-        if (count != 0) {
+        if (digit != 0) {
           buf.append(count).append(digit);
         }
         digit = ch;

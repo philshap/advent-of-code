@@ -11,22 +11,22 @@ public class Day12 extends Day {
     return String.valueOf(sum);
   }
 
-  static boolean isRedValue(Json.Element element) {
+  boolean isRedValue(Json.Element element) {
     return "red".equals(element.getAsString());
   }
 
-  static int jsonValue(Json.Element element) {
+  int jsonValue(Json.Element element) {
     var array = element.getAsJsonArray();
     if (array != null) {
-      return array.stream().mapToInt(Day12::jsonValue).sum();
+      return array.stream().mapToInt(this::jsonValue).sum();
     }
     var object = element.getAsJsonObject();
     if (object != null) {
       var values = object.getMap().values();
-      if (values.stream().anyMatch(Day12::isRedValue)) {
+      if (values.stream().anyMatch(this::isRedValue)) {
         return 0;
       }
-      return values.stream().mapToInt(Day12::jsonValue).sum();
+      return values.stream().mapToInt(this::jsonValue).sum();
     }
     var primitive = element.getAsJsonPrimitive();
     if (primitive != null && primitive.isNumber()) {
@@ -35,13 +35,13 @@ public class Day12 extends Day {
     return 0;
   }
 
-  static int jsonSum(String line) {
+  int jsonSum(String line) {
     return jsonValue(Json.Element.fromJson(line));
   }
 
   @Override
   String part2() {
-    var sum = input.stream().mapToInt(Day12::jsonSum).sum();
+    var sum = input.stream().mapToInt(this::jsonSum).sum();
     return String.valueOf(sum);
   }
 
