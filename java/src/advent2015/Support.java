@@ -46,20 +46,21 @@ public interface Support {
     }
   }
 
-  static <T> Stream<List<T>> combinations(List<T> data, int size) {
-    final long N = 1L << data.size();
+  static Stream<int[]> combinations(int[] data, int size) {
+    final long N = 1L << data.length;
     return StreamSupport.stream(new Spliterators.AbstractSpliterator<>(N, Spliterator.DISTINCT & Spliterator.IMMUTABLE) {
       long i = 1;
 
       @Override
-      public boolean tryAdvance(Consumer<? super List<T>> action) {
+      public boolean tryAdvance(Consumer<? super int[]> action) {
         if (i < N) {
           int comboLength = Long.bitCount(i);
           if (comboLength == size) {
-            List<T> out = new ArrayList<>(comboLength);
-            for (int bit = 0; bit < data.size(); bit++) {
+            int[] out = new int[comboLength];
+            int index = 0;
+            for (int bit = 0; bit < data.length; bit++) {
               if ((i & (1L << bit)) != 0) {
-                out.add(data.get(bit));
+                out[index++] = data[bit];
               }
             }
             action.accept(out);
