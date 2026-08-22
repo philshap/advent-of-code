@@ -1,20 +1,14 @@
 package advent2015;
 
 import java.lang.reflect.Method;
-import java.time.Duration;
-import java.time.Instant;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Comparator;
 import java.util.Objects;
-import java.util.function.Supplier;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 public class Main {
 
   private static Stream<String> days() {
-    return IntStream.range(1, 25).mapToObj("advent2015.Day%s"::formatted);
+    return IntStream.rangeClosed(1, 25).mapToObj("advent2015.Day%s"::formatted);
   }
 
   private void runDays() {
