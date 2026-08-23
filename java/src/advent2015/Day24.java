@@ -72,6 +72,6 @@ public class Day24 extends Day {
             """;
       }
     };
-    day.run("999", "44");
+    day.run("99", "44");
   }
 }
