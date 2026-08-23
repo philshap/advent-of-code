@@ -25,7 +25,7 @@ public class Day25 extends Day {
     return "";
   }
 
-  void main() {
+  static void main() {
     var day  = new Day25() {
       @Override
       String getData() {

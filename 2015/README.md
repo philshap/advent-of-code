@@ -4,14 +4,14 @@
 
 Run using
 ```bash
-$ clj -X main/-main
+clj -X main/-main
 ```
 
 ## Java Solutions
 
 - compile:
 ```shell
-find src -name *.java | xargs javac -d out
+find src -name \*.java | xargs javac -d out
 ```
 
 - run

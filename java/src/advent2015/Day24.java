@@ -26,6 +26,7 @@ public class Day24 extends Day {
     while (total < target) {
       total += ints[ints.length - start++];
     }
+    start--;
 
 
     List<Group> found = List.of();

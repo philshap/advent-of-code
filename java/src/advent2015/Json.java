@@ -98,32 +98,25 @@ public class Json {
     final Integer number;
     final String string;
 
-    public Primitive(String data, int start, int end, boolean isNumber) {
+    public Primitive(int end, Integer number, String string) {
       super(end);
-      if (isNumber) {
-        number = Integer.parseInt(data.substring(start, end));
-        string = null;
-      } else {
-        number = null;
-        string = data.substring(start + 1, end - 1);
-      }
+      this.number = number;
+      this.string = string;
     }
 
     static Primitive fromText(String data, int start) {
       int end = start + 1;
-      boolean isNumber;
       if (data.charAt(start) == '"') {
-        isNumber = false;
-        while (data.charAt(end++) != '"');
-      } else {
-        isNumber = true;
-        char ch;
-        do {
-          ch = data.charAt(end++);
-        } while ('0' <= ch && ch <= '9');
-        end--;
+        while (data.charAt(end++) != '"')
+          ;
+        return new Primitive(end, null, data.substring(start + 1, end - 1));
       }
-      return new Primitive(data, start, end, isNumber);
+      char ch;
+      do {
+        ch = data.charAt(end++);
+      } while ('0' <= ch && ch <= '9');
+      end--;
+      return new Primitive(end, Integer.parseInt(data.substring(start, end)), null);
     }
 
     @Override
