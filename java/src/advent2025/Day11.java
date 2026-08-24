@@ -1,5 +1,7 @@
 package advent2025;
 
+import aoc.common.*;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedList;
@@ -65,14 +67,14 @@ public class Day11 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     Graph graph = new Graph(input);
     var count = graph.countAllPaths("you");
     return String.valueOf(count);
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     Graph graph = new Graph(input);
     var count = graph.countPaths(new Graph.State("svr", false, false));
     return String.valueOf(count);
@@ -81,7 +83,7 @@ public class Day11 extends Day {
   static void main() {
     Day day = new Day11() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             aaa: you hhh
             you: bbb ccc

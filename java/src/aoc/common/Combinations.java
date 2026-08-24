@@ -1,4 +1,4 @@
-package advent2025;
+package aoc.common;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,7 +9,7 @@ import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 public class Combinations {
-  static <T> Stream<List<T>> combinations(List<T> data, int size) {
+  public static <T> Stream<List<T>> combinations(List<T> data, int size) {
     if (size > data.size() || size < 0) {
       return Stream.empty();
     }
@@ -73,6 +73,35 @@ public class Combinations {
         }
 
         return true;
+      }
+    }, false);
+  }
+
+  // Bitmask-enumeration variant over int arrays (from advent2015).
+  public static Stream<int[]> combinations(int[] data, int size) {
+    final long N = 1L << data.length;
+    return StreamSupport.stream(new Spliterators.AbstractSpliterator<>(N, Spliterator.DISTINCT & Spliterator.IMMUTABLE) {
+      long i = 1;
+
+      @Override
+      public boolean tryAdvance(Consumer<? super int[]> action) {
+        if (i < N) {
+          int comboLength = Long.bitCount(i);
+          if (comboLength == size) {
+            int[] out = new int[comboLength];
+            int index = 0;
+            for (int bit = 0; bit < data.length; bit++) {
+              if ((i & (1L << bit)) != 0) {
+                out[index++] = data[bit];
+              }
+            }
+            action.accept(out);
+          }
+          ++i;
+          return true;
+        } else {
+          return false;
+        }
       }
     }, false);
   }

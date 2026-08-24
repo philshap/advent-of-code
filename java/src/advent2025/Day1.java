@@ -1,5 +1,7 @@
 package advent2025;
 
+import aoc.common.*;
+
 public class Day1 extends Day {
   protected Day1() {
     super(1);
@@ -9,7 +11,7 @@ public class Day1 extends Day {
     return (line.charAt(0) == 'R' ? 1 : -1) * Integer.parseInt(line.substring(1));
   }
 
-  String part1() {
+  protected String part1() {
     int dial = 50;
     int numZeros = 0;
     for (String line : input) {
@@ -26,7 +28,7 @@ public class Day1 extends Day {
     return String.valueOf(numZeros);
   }
 
-  String part2() {
+  protected String part2() {
     int dial = 50;
     int numZeros = 0;
     for (String line : input) {
@@ -55,7 +57,7 @@ public class Day1 extends Day {
   static void main() {
     Day day = new Day1() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             L68
             L30

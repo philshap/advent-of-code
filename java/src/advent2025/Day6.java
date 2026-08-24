@@ -1,5 +1,7 @@
 package advent2025;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,7 +11,7 @@ public class Day6 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     int lines = input.size();
     String[] ops = input.getLast().split("\\s+");
     List<Integer> allNumbers = Support.integers(data);
@@ -34,7 +36,7 @@ public class Day6 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     int lines = input.size();
     int opRow = lines - 1;
     int width = input.getFirst().length();
@@ -72,7 +74,7 @@ public class Day6 extends Day {
   static void main() {
     Day day = new Day6() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             123 328  51 64\s
              45 64  387 23\s

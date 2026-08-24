@@ -1,5 +1,7 @@
 package advent2025;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,10 +36,10 @@ public class Day5 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     String[] split = data.split("\n\n");
     List<Range> ranges = Support.splitInput(split[0]).stream().map(Range::new).toList();
-    long count = Support.longs(split[1]).filter(id -> ranges.stream().anyMatch(range -> range.contains(id))).count();
+    long count = Support.longs(split[1]).stream().filter(id -> ranges.stream().anyMatch(range -> range.contains(id))).count();
     return String.valueOf(count);
   }
 
@@ -66,7 +68,7 @@ public class Day5 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     String[] split = data.split("\n\n");
     List<Range> ranges = Support.splitInput(split[0]).stream().map(Range::new).toList();
     long total = mergeRanges(ranges).stream().mapToLong(range -> (range.high - range.low) + 1).sum();
@@ -76,7 +78,7 @@ public class Day5 extends Day {
   static void main() {
     Day day = new Day5() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             3-5
             10-14

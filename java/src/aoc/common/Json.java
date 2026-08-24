@@ -1,4 +1,4 @@
-package advent2015;
+package aoc.common;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -6,14 +6,14 @@ import java.util.List;
 import java.util.Map;
 
 public class Json {
-  static class Element {
+  public static class Element {
     final int end;
 
     public Element(int end) {
       this.end = end;
     }
 
-    static Element fromJson(String data) {
+    public static Element fromJson(String data) {
       return fromText(data, 0);
     }
 
@@ -42,7 +42,7 @@ public class Json {
     }
   }
 
-  static class Object extends Element {
+  public static class Object extends Element {
     final Map<String, Element> map;
     public Object(int end, Map<String, Element> map) {
       super(end);
@@ -71,7 +71,7 @@ public class Json {
     }
   }
 
-  static class Array extends Element {
+  public static class Array extends Element {
     final List<Element> values;
     Array(int end, List<Element> values) {
       super(end);
@@ -94,7 +94,7 @@ public class Json {
     }
   }
 
-  static class Primitive extends Element {
+  public static class Primitive extends Element {
     final Integer number;
     final String string;
 

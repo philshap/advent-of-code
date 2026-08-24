@@ -1,5 +1,7 @@
 package advent2025;
 
+import aoc.common.*;
+
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -62,7 +64,7 @@ public class Day8 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     List<Box> boxes = createBoxes();
     List<Set<Box>> circuits = createCircuits(boxes);
     boxPairsByDistance(boxes)
@@ -74,7 +76,7 @@ public class Day8 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     List<Box> boxes = createBoxes();
     List<Set<Box>> circuits = createCircuits(boxes);
 
@@ -94,7 +96,7 @@ public class Day8 extends Day {
   static void main() {
     Day8 day = new Day8() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             162,817,812
             57,618,57

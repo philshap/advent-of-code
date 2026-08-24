@@ -1,5 +1,7 @@
 package advent2025;
 
+import aoc.common.*;
+
 import java.util.List;
 import java.util.function.Function;
 import java.util.regex.MatchResult;
@@ -31,7 +33,7 @@ public class Day2 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return String.valueOf(invalidSum(this::isInvalid));
   }
 
@@ -46,14 +48,14 @@ public class Day2 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return String.valueOf(invalidSum(this::isInvalid2));
   }
 
   static void main() {
     Day day = new Day2() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             11-22,95-115,998-1012,1188511880-1188511890,222220-222224,
             1698522-1698528,446443-446449,38593856-38593862,565653-565659,

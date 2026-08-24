@@ -1,5 +1,7 @@
 package advent2025;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -118,13 +120,13 @@ public class Day10 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     int presses = input.stream().map(Machine::new).mapToInt(Machine::pressesForLights).sum();
     return String.valueOf(presses);
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     int presses = input.stream().map(Machine::new).parallel().mapToInt(Machine::pressesForJoltage).sum();
     return String.valueOf(presses);
   }
@@ -132,7 +134,7 @@ public class Day10 extends Day {
   static void main() {
     Day day = new Day10() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             [.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
             [...#.] (0,2,3,4) (2,3) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}

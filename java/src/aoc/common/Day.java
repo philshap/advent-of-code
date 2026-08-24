@@ -1,4 +1,4 @@
-package advent2025;
+package aoc.common;
 
 import java.net.URI;
 import java.time.Duration;
@@ -9,21 +9,25 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public abstract class Day {
-  abstract String part1();
+  protected abstract String part1();
 
-  abstract String part2();
+  protected abstract String part2();
 
-  final int number;
-  final List<String> input;
-  final String data;
+  protected final int number;
+  protected final List<String> input;
+  protected final String data;
 
   protected Day(int number) {
     this.number = number;
-    this.data = getData();
+    this.data = getData().trim();
     this.input = Support.splitInput(data);
   }
 
-  static String compare(String expected, String actual) {
+  public int number() {
+    return number;
+  }
+
+  public static String compare(String expected, String actual) {
     if (expected == null) {
       return actual;
     }
@@ -33,7 +37,7 @@ public abstract class Day {
     return "FAIL - expected (%s) != actual (%s)".formatted(expected, actual);
   }
 
-  void run() {
+  public void run() {
     run(null, null);
   }
 
@@ -53,16 +57,21 @@ public abstract class Day {
     }
   }
 
-  void run(String part1, String part2) {
+  public void run(String part1, String part2) {
     PartRun.run(this::part1).print(number, 1, part1);
     PartRun.run(this::part2).print(number, 2, part2);
   }
 
-  private static final String INPUT_URL = "https://adventofcode.com/2025/day/%d/input";
+  private static final String INPUT_URL = "https://adventofcode.com/%d/day/%d/input";
 
-  String getData() {
+  // The year is derived from the day's package name, e.g. advent2025.Day1 -> 2025.
+  private int year() {
+    return Integer.parseInt(getClass().getPackageName().replaceAll("\\D", ""));
+  }
+
+  protected String getData() {
     try {
-      return CachingHttpReader.getData(new URI(INPUT_URL.formatted(number)).toURL());
+      return CachingHttpReader.getData(new URI(INPUT_URL.formatted(year(), number)).toURL());
     } catch (Exception e) {
       throw new RuntimeException(e);
     }

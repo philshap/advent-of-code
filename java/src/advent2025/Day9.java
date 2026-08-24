@@ -1,5 +1,7 @@
 package advent2025;
 
+import aoc.common.*;
+
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,7 +18,7 @@ public class Day9 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     List<Pos> tiles = Support.partition(Support.integers(data), 2).map(Pos::new).toList();
     long maxArea = Combinations.combinations(tiles, 2)
         .mapToLong(this::area)
@@ -82,7 +84,7 @@ public class Day9 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     List<Pos> tiles = Support.partition(Support.integers(data), 2).map(Pos::new).toList();
     List<Line> allLines = Support.partition(tiles, 2, 1)
         .map(Line::new)
@@ -101,7 +103,7 @@ public class Day9 extends Day {
   static void main() {
     Day day = new Day9() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             7,1
             11,1

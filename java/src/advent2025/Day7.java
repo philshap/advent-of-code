@@ -1,5 +1,7 @@
 package advent2025;
 
+import aoc.common.*;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
@@ -45,7 +47,7 @@ public class Day7 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     Diagram diagram = new Diagram(input);
     Set<Pos> beams = Set.of(diagram.start);
     int[] splits = {0};
@@ -62,7 +64,7 @@ public class Day7 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     Diagram diagram = new Diagram(input);
     return String.valueOf(diagram.countSplits(diagram.start) + 1);
   }
@@ -70,7 +72,7 @@ public class Day7 extends Day {
   static void main() {
     Day day = new Day7() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             .......S.......
             ...............

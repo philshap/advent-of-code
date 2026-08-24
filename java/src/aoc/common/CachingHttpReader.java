@@ -1,4 +1,4 @@
-package advent2025;
+package aoc.common;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -7,10 +7,10 @@ import java.net.URLConnection;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-class CachingHttpReader {
+public class CachingHttpReader {
   private static final Path CACHE = Path.of("resources/cache");
 
-  static String getData(URL url) {
+  public static String getData(URL url) {
     try {
       return new String(get(url));
     } catch (IOException e) {

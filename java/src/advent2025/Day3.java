@@ -1,5 +1,7 @@
 package advent2025;
 
+import aoc.common.*;
+
 import java.util.Comparator;
 import java.util.stream.IntStream;
 
@@ -24,13 +26,13 @@ public class Day3 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     long total = input.stream().mapToLong(bank -> maxJoltage(bank, 2)).sum();
     return String.valueOf(total);
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     long total = input.stream().mapToLong(bank -> maxJoltage(bank, 12)).sum();
     return String.valueOf(total);
   }
@@ -38,7 +40,7 @@ public class Day3 extends Day {
   static void main() {
     Day day = new Day3() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             987654321111111
             811111111111119

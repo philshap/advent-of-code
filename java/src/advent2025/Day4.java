@@ -1,5 +1,7 @@
 package advent2025;
 
+import aoc.common.*;
+
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -27,12 +29,12 @@ public class Day4 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return String.valueOf(new Grid(input).countMoveable());
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     Grid grid = new Grid(input);
     Grid allMoved =
         Stream.iterate(Pair.of(grid, grid.removeRolls()), pair -> Pair.of(pair.r(), pair.r().removeRolls()))
@@ -44,7 +46,7 @@ public class Day4 extends Day {
   static void main() {
     Day day = new Day4() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             ..@@.@@@@.
             @@@.@.@.@@
