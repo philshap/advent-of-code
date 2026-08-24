@@ -1,0 +1,33 @@
+name: Build and test
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+
+      - name: Compile
+        run: find java/src -name \*.java | xargs javac -d out
+
+      - name: Run tests
+        run: |
+          for year in 2015 2016 2023 2024 2025; do
+            java -cp out aoc.common.Main $year test | tee -a output.log
+          done
+
+      - name: Check test output
+        run: |
+          if grep -q FAIL output.log; then
+            echo Test FAIL
+            exit 1
+          fi
