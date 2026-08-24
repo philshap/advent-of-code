@@ -1,13 +1,15 @@
 package advent2015;
 
+import aoc.common.*;
+
 public class Day12 extends Day {
   protected Day12() {
     super(12);
   }
 
   @Override
-  String part1() {
-    var sum = input.stream().mapToInt(line -> Support.integers(line).sum()).sum();
+  protected String part1() {
+    var sum = input.stream().mapToInt(line -> Support.intStream(line).sum()).sum();
     return String.valueOf(sum);
   }
 
@@ -40,7 +42,7 @@ public class Day12 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     var sum = input.stream().mapToInt(this::jsonSum).sum();
     return String.valueOf(sum);
   }
@@ -48,7 +50,7 @@ public class Day12 extends Day {
   static void main() {
     Day day = new Day12() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             [1,2,3]
             [1,{"c":"red","b":2},3]

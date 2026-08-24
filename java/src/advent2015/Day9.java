@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.LinkedList;
@@ -101,7 +103,7 @@ class Day9 extends Day {
   static void main() {
     Day day = new Day9() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             London to Dublin = 464
             London to Belfast = 518

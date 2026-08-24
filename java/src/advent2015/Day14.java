@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -59,7 +61,7 @@ public class Day14 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     List<Reindeer> reindeer = input.stream().map(Reindeer::new).toList();
     for (int i = 0; i < 2503; i++) {
       reindeer.forEach(Reindeer::tick);
@@ -68,7 +70,7 @@ public class Day14 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     List<Reindeer> reindeer = input.stream().map(Reindeer::new).toList();
     for (int i = 0; i < 2503; i++) {
       reindeer.forEach(Reindeer::tick);
@@ -81,7 +83,7 @@ public class Day14 extends Day {
   static void main() {
     var day = new Day14() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             Comet can fly 14 km/s for 10 seconds, but then must rest for 127 seconds.
             Dancer can fly 16 km/s for 11 seconds, but then must rest for 162 seconds.

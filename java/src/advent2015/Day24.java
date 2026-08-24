@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.Arrays;
 import java.util.List;
 
@@ -32,7 +34,7 @@ public class Day24 extends Day {
     List<Group> found = List.of();
     for (int n = start; n < ints.length && found.isEmpty(); n++) {
       found =
-          Support.combinations(ints, n)
+          Combinations.combinations(ints, n)
               .map(Group::new)
               .filter(g -> g.total == target)
               .toList();
@@ -41,15 +43,15 @@ public class Day24 extends Day {
   }
 
   @Override
-  String part1() {
-    int[] ints = Support.integers(data).toArray();
+  protected String part1() {
+    int[] ints = Support.intStream(data).toArray();
     int target = Arrays.stream(ints).sum() / 3;
     return String.valueOf(findIdeal(ints, target));
   }
 
   @Override
-  String part2() {
-    int[] ints = Support.integers(data).toArray();
+  protected String part2() {
+    int[] ints = Support.intStream(data).toArray();
     int target = Arrays.stream(ints).sum() / 4;
     return String.valueOf(findIdeal(ints, target));
   }
@@ -57,7 +59,7 @@ public class Day24 extends Day {
   static void main() {
     Day day = new Day24() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             1
             2

@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.Arrays;
 
 public class Day17 extends Day {
@@ -10,21 +12,21 @@ public class Day17 extends Day {
   int target = 150;
 
   @Override
-  String part1() {
-    var containers = Support.integers(data).toArray();
+  protected String part1() {
+    var containers = Support.intStream(data).toArray();
     long total = 0;
     for (int i = 1; i < containers.length; i++) {
-      total += Support.combinations(containers, i).filter(l -> Arrays.stream(l).sum() == target).count();
+      total += Combinations.combinations(containers, i).filter(l -> Arrays.stream(l).sum() == target).count();
     }
     return String.valueOf(total);
   }
 
   @Override
-  String part2() {
-    var containers = Support.integers(data).toArray();
+  protected String part2() {
+    var containers = Support.intStream(data).toArray();
     long total = 0;
     for (int i = 1; i < containers.length; i++) {
-      total = Support.combinations(containers, i).filter(l -> Arrays.stream(l).sum() == target).count();
+      total = Combinations.combinations(containers, i).filter(l -> Arrays.stream(l).sum() == target).count();
       if (total != 0) {
         break;
       }
@@ -35,7 +37,7 @@ public class Day17 extends Day {
   static void main() {
     Day17 day = new Day17() {
       @Override
-      String getData() {
+      protected String getData() {
         return "20, 15, 10, 5, and 5";
       }
     };

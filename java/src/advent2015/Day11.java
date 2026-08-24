@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.stream.Stream;
 
 public class Day11 extends Day {
@@ -53,7 +55,7 @@ public class Day11 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return Stream.iterate(input.get(0), Day11::next)
                  .skip(1)
                  .filter(Day11::valid)
@@ -62,7 +64,7 @@ public class Day11 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return Stream.iterate(input.get(0), Day11::next)
                  .skip(1)
                  .filter(Day11::valid)
@@ -74,7 +76,7 @@ public class Day11 extends Day {
   static void main() {
     Day day = new Day11() {
       @Override
-      String getData() {
+      protected String getData() {
         return "abcdefgh";
       }
     };

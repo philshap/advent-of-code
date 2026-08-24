@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.Arrays;
 import java.util.Map;
 import java.util.function.BiFunction;
@@ -58,19 +60,19 @@ public class Day16 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return String.valueOf(findMatch(Sue::matches));
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return String.valueOf(findMatch(Sue::matches2));
   }
 
   static void main() {
     Day day = new Day16() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             Sue 1: cars: 10, perfumes: 9, vizslas: 3
             Sue 2: pomeranians: 6, trees: 1, samoyeds: 4

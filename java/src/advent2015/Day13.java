@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -57,12 +59,12 @@ public class Day13 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return String.valueOf(Graph.from(input).optimal());
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     var graph = Graph.from(input);
     graph.allNodes().forEach(person -> graph.adjacent.put(Set.of(person, "me"), 0));
     return String.valueOf(graph.optimal());
@@ -71,7 +73,7 @@ public class Day13 extends Day {
   static void main() {
     var day = new Day13() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             Alice would gain 54 happiness units by sitting next to Bob.
             Alice would lose 79 happiness units by sitting next to Carol.

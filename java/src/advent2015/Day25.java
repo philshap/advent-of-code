@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.stream.IntStream;
 
 public class Day25 extends Day {
@@ -12,8 +14,8 @@ public class Day25 extends Day {
   }
 
   @Override
-  String part1() {
-    int[] rowCol = Support.integers(data).toArray();
+  protected String part1() {
+    int[] rowCol = Support.intStream(data).toArray();
     var code = IntStream.iterate(20151125, i -> (int) ((i * 252533L) % 33554393))
         .skip(toIndex(rowCol[0], rowCol[1]))
         .findFirst().orElseThrow();
@@ -21,14 +23,14 @@ public class Day25 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return "";
   }
 
   static void main() {
     var day  = new Day25() {
       @Override
-      String getData() {
+      protected String getData() {
         return "To continue, please consult the code grid in the manual.  Enter the code at row 10, column 10.";
       }
     };

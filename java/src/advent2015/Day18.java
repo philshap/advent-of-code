@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -44,13 +46,13 @@ public class Day18 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     long count = countLights(new Lights(input, Set.of()));
     return String.valueOf(count);
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     int maxX = input.getFirst().length() - 1;
     int maxY = input.size() - 1;
     Lights initial = new Lights(input, Set.of(new Pos(0, 0), new Pos(0, maxY), new Pos(maxX, 0), new Pos(maxX, maxY)));
@@ -61,7 +63,7 @@ public class Day18 extends Day {
   static void main() {
     Day18 day = new Day18() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             .#.#.#
             ...##.

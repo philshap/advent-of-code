@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -47,13 +49,13 @@ public class Day23 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     Computer computer = Computer.fromInput(input);
     return String.valueOf(computer.run(0).get("b"));
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     Computer computer = Computer.fromInput(input);
     return String.valueOf(computer.run(1).get("b"));
   }
@@ -61,7 +63,7 @@ public class Day23 extends Day {
   static void main() {
     Day day = new Day23() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             inc b
             jio b, +2

@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -132,7 +134,7 @@ public class Day22 extends Day {
   }
 
   int playerWinsMinimumMana(String data) {
-    var ints = Support.integers(data).boxed().toList();
+    var ints = Support.intStream(data).boxed().toList();
     Combat combat = new Combat(playerHp, playerMana, ints.getFirst(), ints.getLast());
     PriorityQueue<Combat> queue = new PriorityQueue<>(Comparator.comparingInt(Combat::manaSpent));
     queue.add(combat);
@@ -143,12 +145,12 @@ public class Day22 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return String.valueOf(playerWinsMinimumMana(data));
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     hardMode = true;
     return String.valueOf(playerWinsMinimumMana(data));
   }
@@ -156,7 +158,7 @@ public class Day22 extends Day {
   static void main() {
     Day22 day = new Day22() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             Hit Points: 14
             Damage: 8""";

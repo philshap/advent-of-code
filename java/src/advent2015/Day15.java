@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
@@ -58,11 +60,11 @@ public class Day15 extends Day {
   }
 
   List<Ingredient> getIngredients() {
-    return Support.partition(Support.integers(data).boxed().toList(), 5).map(Ingredient::new).toList();
+    return Support.partition(Support.intStream(data).boxed().toList(), 5).map(Ingredient::new).toList();
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     List<Ingredient> ingredients = getIngredients();
     int bestCookie =
         amountCombos(ingredients.size()).stream()
@@ -75,7 +77,7 @@ public class Day15 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     List<Ingredient> ingredients = getIngredients();
     int bestCookie = amountCombos(ingredients.size()).stream()
             .flatMap(amounts -> mix(ingredients, amounts))
@@ -90,7 +92,7 @@ public class Day15 extends Day {
   static void main() {
     Day day = new Day15() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             Butterscotch: capacity -1, durability -2, flavor 6, texture 3, calories 8
             Cinnamon: capacity 2, durability 3, flavor -2, texture -1, calories 3""";

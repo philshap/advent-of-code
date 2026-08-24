@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
@@ -40,11 +42,11 @@ public class Day21 extends Day {
     }
 
     static List<Item> readItems(String line) {
-      return Support.partition(Support.integers(line).boxed().toList(), 3).map(Item::new).toList();
+      return Support.partition(Support.intStream(line).boxed().toList(), 3).map(Item::new).toList();
     }
 
     static List<Item> readRings(String line) {
-      var rings = Support.partition(Support.integers(line).boxed().toList(), 4).map(l -> l.subList(1, 4)).map(Item::new).toList();
+      var rings = Support.partition(Support.intStream(line).boxed().toList(), 4).map(l -> l.subList(1, 4)).map(Item::new).toList();
       rings = new ArrayList<>(rings);
       // Allow no rings
       rings.add(new Item(0, 0, 0));
@@ -97,8 +99,8 @@ public class Day21 extends Day {
   }
 
   @Override
-  String part1() {
-    var ints = Support.integers(data).boxed().toList();
+  protected String part1() {
+    var ints = Support.intStream(data).boxed().toList();
     Player boss = new Player(ints.get(0), ints.get(1), ints.get(2), 0);
     int cost =
         itemCombos()
@@ -111,8 +113,8 @@ public class Day21 extends Day {
 
   // 141 too low
   @Override
-  String part2() {
-    var ints = Support.integers(data).boxed().toList();
+  protected String part2() {
+    var ints = Support.intStream(data).boxed().toList();
     Player boss = new Player(ints.get(0), ints.get(1), ints.get(2), 0);
     int cost = itemCombos()
             .map(items -> new Player(playerHp).equip(items))
@@ -125,7 +127,7 @@ public class Day21 extends Day {
   static void main() {
     Day21 day = new Day21() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             Hit Points: 12
             Damage: 7

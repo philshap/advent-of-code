@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.Comparator;
 import java.util.PriorityQueue;
 import java.util.regex.Pattern;
@@ -17,7 +19,7 @@ public class Day19 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     String[] split = data.split("\n\n");
     var replacements = Support.splitInput(split[0]).stream()
         .map(line -> line.split(" => "))
@@ -36,7 +38,7 @@ public class Day19 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     String[] split = data.split("\n\n");
     // Replace in reverse.
     var replacements = Support.splitInput(split[0]).stream()
@@ -59,7 +61,7 @@ public class Day19 extends Day {
   static void main() {
     Day day = new Day19() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             e => H
             e => O

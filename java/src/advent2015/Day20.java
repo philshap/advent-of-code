@@ -1,5 +1,7 @@
 package advent2015;
 
+import aoc.common.*;
+
 import java.util.function.BiConsumer;
 
 public class Day20 extends Day {
@@ -30,7 +32,7 @@ public class Day20 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     int target = Integer.parseInt(data);
     int house = findHouse(target, this::deliver);
     return String.valueOf(house);
@@ -44,7 +46,7 @@ public class Day20 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     int target = Integer.parseInt(data);
     int house = findHouse(target, this::deliver2);
     return String.valueOf(house);
@@ -53,7 +55,7 @@ public class Day20 extends Day {
   static void main() {
     Day day = new Day20() {
       @Override
-      String getData() {
+      protected String getData() {
         return "2000";
       }
     };
