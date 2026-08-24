@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.LinkedList;
 import java.util.Queue;
 import java.util.stream.IntStream;
@@ -10,7 +12,7 @@ public class Day19 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     int numElves = Integer.parseInt(data);
     Queue<Integer> elves = new LinkedList<>();
     IntStream.range(1, numElves + 1).forEach(elves::add);
@@ -22,7 +24,7 @@ public class Day19 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     int numElves = Integer.parseInt(data);
     Queue<Integer> low = new LinkedList<>();
     IntStream.range(1, (numElves + 1) / 2).forEach(low::add);
@@ -42,7 +44,7 @@ public class Day19 extends Day {
   public static void main(String[] args) {
     Day day = new Day19() {
       @Override
-      String getData() {
+      protected String getData() {
         return "5";
       }
     };

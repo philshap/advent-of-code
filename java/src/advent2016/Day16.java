@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 public class Day16 extends Day {
   protected Day16() {
     super(16);
@@ -53,12 +55,12 @@ public class Day16 extends Day {
     }
   }
 
-  String part1() {
+  protected String part1() {
     Data d = new Data(data, 272);
     return d.computeChecksum();
   }
 
-  String part2() {
+  protected String part2() {
     Data d = new Data(data, 35651584);
     return d.computeChecksum();
   }
@@ -66,7 +68,7 @@ public class Day16 extends Day {
   public static void main(String[] args) {
     Day day = new Day16() {
       @Override
-      String getData() {
+      protected String getData() {
         return "11110010111001001";
       }
     };

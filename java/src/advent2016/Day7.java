@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -33,7 +35,7 @@ public class Day7 extends Day {
     return abbaIp;
   }
 
-  String part1() {
+  protected String part1() {
     var count = input.stream().filter(this::supportsTls).count();
     return String.valueOf(count);
   }
@@ -74,7 +76,7 @@ public class Day7 extends Day {
     return false;
   }
 
-  String part2() {
+  protected String part2() {
     var count = input.stream().filter(this::supportsSsl).count();
     return String.valueOf(count);
   }

@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -122,7 +124,7 @@ public class Day23 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     Computer computer = Computer.fromInput(input);
     computer.registers.put("a", 7L);
     computer.runToEnd(0);
@@ -130,7 +132,7 @@ public class Day23 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     Computer computer = Computer.fromInput(input);
     if (computer.instructions.size() > 7) {
       // Using debugger, found that instruction 0-18 compute factorial of "a".
@@ -150,7 +152,7 @@ public class Day23 extends Day {
     Day day =
         new Day23() {
           @Override
-          String getData() {
+          protected String getData() {
             return """
             cpy 2 a
             tgl a

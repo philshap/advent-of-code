@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.stream.Stream;
 
 public class Day18 extends Day {
@@ -46,7 +48,7 @@ public class Day18 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     long totalSafe = Stream.iterate(new Row(data), Row::nextRow)
         .mapToLong(Row::countSafe)
         .limit(40)
@@ -55,7 +57,7 @@ public class Day18 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     long totalSafe = Stream.iterate(new Row(data), Row::nextRow)
         .mapToLong(Row::countSafe)
         .limit(400000)
@@ -66,7 +68,7 @@ public class Day18 extends Day {
   public static void main(String[] args) {
     Day day = new Day18() {
       @Override
-      String getData() {
+      protected String getData() {
         return ".^^.^.^^^^";
       }
     };

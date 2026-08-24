@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -57,13 +59,13 @@ public class Day20 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     // Assuming that 0 is not an answer here.
     return String.valueOf(mergeRanges().getFirst().high + 1);
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     List<Range> ranges = mergeRanges();
     long total = 0;
     long prevHigh = ranges.getFirst().low - 1;
@@ -78,7 +80,7 @@ public class Day20 extends Day {
   public static void main(String[] args) {
     Day day = new Day20() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             5-8
             0-2

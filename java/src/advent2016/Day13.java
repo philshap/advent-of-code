@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -69,14 +71,14 @@ public class Day13 extends Day {
     return Map.of();
   }
 
-  String part1() {
+  protected String part1() {
     input = Integer.parseInt(data);
     var target = new Pos(31, 39);
     var floor = navigateUntil(walk -> walk.pos.equals(target));
     return String.valueOf(floor.get(target));
   }
 
-  String part2() {
+  protected String part2() {
     input = Integer.parseInt(data);
     var floor = navigateUntil(walk -> walk.distance == 50);
     long count = floor.values().stream().filter(x -> x != WALL && x != EMPTY).count();

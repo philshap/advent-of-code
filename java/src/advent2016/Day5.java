@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.Arrays;
 import java.util.stream.IntStream;
 
@@ -15,25 +17,25 @@ public class Day5 extends Day {
     return hash[0] == 0 && hash[1] == 0 && (hash[2] >> 4) == 0;
   }
 
-  String part1() {
+  protected String part1() {
     return IntStream.iterate(0, i -> i + 1)
-        .mapToObj(i -> Support.computeHash(data + i))
+        .mapToObj(i -> MD5.computeHash(data + i))
         .filter(this::startsWithZeros)
-        .map(hash -> (char) Support.CHARS[hash[2] & 0xf])
+        .map(hash -> (char) MD5.CHARS[hash[2] & 0xf])
         .limit(8)
         .collect(Support.collectToString());
   }
 
-  String part2() {
+  protected String part2() {
     char[] password = new char[8];
     Arrays.fill(password, '.');
     return IntStream.iterate(0, i -> i + 1)
-        .mapToObj(i -> Support.computeHash(data + i))
+        .mapToObj(i -> MD5.computeHash(data + i))
         .filter(this::startsWithZeros)
         .map(hash -> {
           int pos = hash[2] & 0xf;
           if (pos < password.length && password[pos] == '.') {
-            password[pos] = (char) Support.CHARS[(hash[3] >> 4) & 0xf];
+            password[pos] = (char) MD5.CHARS[(hash[3] >> 4) & 0xf];
           }
           return new String(password);
         })
@@ -44,7 +46,7 @@ public class Day5 extends Day {
   public static void main(String[] args) {
     var day = new Day5() {
       @Override
-      String getData() {
+      protected String getData() {
         return "abc";
       }
     };

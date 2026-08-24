@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Predicate;
@@ -25,12 +27,12 @@ public class Day3 extends Day {
     }
   }
 
-  String part1() {
+  protected String part1() {
     var possible = input.stream().map(Triangle::new).filter(Triangle::isPossible).count();
     return String.valueOf(possible);
   }
 
-  String part2() {
+  protected String part2() {
     var triangles =
         input.stream()
             .map(Triangle::new)

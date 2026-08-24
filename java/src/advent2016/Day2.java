@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.Map;
 
 public class Day2 extends Day {
@@ -36,7 +38,7 @@ public class Day2 extends Day {
     }
   }
 
-  String part1() {
+  protected String part1() {
     StringBuilder digits = new StringBuilder();
     Pos1 pos = new Pos1(1, 1);
     for (String line : input) {
@@ -75,7 +77,7 @@ public class Day2 extends Day {
     }
   }
 
-  String part2() {
+  protected String part2() {
     StringBuilder digits = new StringBuilder();
     Pos2 pos = new Pos2(0, 2);
     for (String line : input) {
@@ -90,7 +92,7 @@ public class Day2 extends Day {
   public static void main(String[] args) {
     var day = new Day2() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             ULL
             RRDDD

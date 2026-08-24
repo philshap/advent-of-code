@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -55,7 +57,7 @@ public class Day17 extends Day {
   static final Pos[] DIRS = {Pos.U, Pos.D, Pos.L, Pos.R};
   static final String OPEN = "bcdef";
   Stream<Pos> moves(String room) {
-    var hash = Support.hashToChars(Support.computeHash(room));
+    var hash = MD5.hashToChars(MD5.computeHash(room));
     return IntStream.range(0, DIRS.length)
         .filter(i -> OPEN.indexOf(hash[i]) != -1)
         .mapToObj(i -> DIRS[i]);
@@ -83,7 +85,7 @@ public class Day17 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     Path start = new Path(START, data);
     Path end =
         Stream.iterate(List.of(start), this::extendPaths)
@@ -96,7 +98,7 @@ public class Day17 extends Day {
   record Iter(List<Path> paths, List<Path> complete) { }
 
   @Override
-  String part2() {
+  protected String part2() {
     Path start = new Path(START, data);
     int longest = Stream.iterate(new Iter(List.of(start), List.of()),
             iter -> !iter.paths.isEmpty(),
@@ -113,7 +115,7 @@ public class Day17 extends Day {
   public static void main(String[] args) {
     var day = new Day17() {
       @Override
-      String getData() {
+      protected String getData() {
         return "ihgpwlah";
       }
     };

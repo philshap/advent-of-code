@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
@@ -49,12 +51,12 @@ public class Day4 extends Day {
     }
   }
 
-  String part1() {
+  protected String part1() {
     var sectorSum = input.stream().map(Room::fromLine).filter(Room::isReal).mapToInt(Room::sectorId).sum();
     return String.valueOf(sectorSum);
   }
 
-  String part2() {
+  protected String part2() {
     var poleObjects = input.stream().map(Room::fromLine)
         .filter(Room::isReal)
         .filter(room -> room.decryptName().equals("northpole-object-storage"))

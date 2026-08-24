@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -154,13 +156,13 @@ public class Day11 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     Facility facility = Facility.fromLines(input);
     return String.valueOf(minSteps(facility));
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     Facility facility = Facility.fromLines(input);
     facility.devices.addAll(Set.of(new Device(0, 'e', false),
         new Device(0, 'e', true),
@@ -172,7 +174,7 @@ public class Day11 extends Day {
   public static void main(String[] args) {
     Day day = new Day11() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             The first floor contains a hydrogen-compatible microchip and a lithium-compatible microchip.
             The second floor contains a hydrogen generator.

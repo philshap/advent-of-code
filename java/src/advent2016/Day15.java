@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -46,13 +48,13 @@ public class Day15 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     Sculpture sculpture = Sculpture.fromData(data);
     return String.valueOf(sculpture.findDropTick());
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     Sculpture sculpture = Sculpture.fromData(data);
     List<Disk> disks = new ArrayList<>(sculpture.disks);
     disks.add(new Disk(0, 11));
@@ -62,7 +64,7 @@ public class Day15 extends Day {
   public static void main(String[] args) {
     Day day = new Day15() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             Disc #1 has 5 positions; at time=0, it is at position 4.
             Disc #2 has 2 positions; at time=0, it is at position 1.""";

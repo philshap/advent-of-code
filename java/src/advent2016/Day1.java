@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -37,7 +39,7 @@ public class Day1 extends Day {
     }
   }
 
-  String part1() {
+  protected String part1() {
     var pos = new Pos(0, 0);
     var dir = Dir.N;
     for (String s : data.split(", ")) {
@@ -47,7 +49,7 @@ public class Day1 extends Day {
     return String.valueOf(Math.abs(pos.x) + Math.abs(pos.y));
   }
 
-  String part2() {
+  protected String part2() {
     var pos = new Pos(0, 0);
     var dir = Dir.N;
     Set<Pos> seen = new HashSet<>();
@@ -66,7 +68,7 @@ public class Day1 extends Day {
   public static void main(String[] args) {
     Day day = new Day1() {
       @Override
-      String getData() {
+      protected String getData() {
         return "R8, R4, R4, R8";
       }
     };

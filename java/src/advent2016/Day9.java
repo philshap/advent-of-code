@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -28,7 +30,7 @@ public class Day9 extends Day {
     return output;
   }
 
-  String part1() {
+  protected String part1() {
     return String.valueOf(decompress(data).length());
   }
 
@@ -49,14 +51,14 @@ public class Day9 extends Day {
     return decompSize;
   }
 
-  String part2() {
+  protected String part2() {
     return String.valueOf(decompressCount(data));
   }
 
   public static void main(String[] args) {
     var day = new Day9() {
       @Override
-      String getData() {
+      protected String getData() {
         return "X(8x2)(3x3)ABCY";
       }
     };

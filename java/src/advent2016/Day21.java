@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.Arrays;
 import java.util.List;
 
@@ -176,14 +178,14 @@ public class Day21 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     char[] password = start1.toCharArray();
     input.stream().map(Op::fromLine).forEach(op -> op.scramble(password));
     return new String(password);
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     char[] password = start2.toCharArray();
     input.reversed().stream().map(Op::fromLine).forEach(op -> op.unscramble(password));
     return new String(password);
@@ -192,7 +194,7 @@ public class Day21 extends Day {
   public static void main(String[] args) {
     Day21 day = new Day21() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             swap position 4 with position 0
             swap letter d with letter b

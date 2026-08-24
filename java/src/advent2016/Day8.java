@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -75,7 +77,7 @@ public class Day8 extends Day {
         return pixels;
     }
 
-    String part1() {
+    protected String part1() {
         Set<Pixel> pixels = drawPixels(input);
         return String.valueOf(pixels.size());
     }
@@ -93,7 +95,7 @@ public class Day8 extends Day {
         }
     }
 
-    String part2() {
+    protected String part2() {
         display(drawPixels(input));
         return "";
     }

@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -56,13 +58,13 @@ public class Day12 extends Day {
     }
   }
 
-  String part1() {
+  protected String part1() {
     var computer = new Computer(input);
     computer.runToEnd();
     return String.valueOf(computer.registers.get("a"));
   }
 
-  String part2() {
+  protected String part2() {
     var computer = new Computer(input);
     computer.registers.put("c", 1);
     computer.runToEnd();

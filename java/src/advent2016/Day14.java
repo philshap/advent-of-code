@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.BiFunction;
@@ -10,7 +12,7 @@ public class Day14 extends Day {
   }
 
   byte[] computeHash(String prefix, int count) {
-    return Support.hashToChars(Support.computeHash(prefix + count));
+    return MD5.hashToChars(MD5.computeHash(prefix + count));
   }
 
   private byte findTriple(byte[] hash) {
@@ -58,7 +60,7 @@ public class Day14 extends Day {
     return i - 1;
   }
 
-  String part1() {
+  protected String part1() {
     int index = getLastKeyIndex(data, this::computeHash);
     return String.valueOf(index);
   }
@@ -77,13 +79,13 @@ public class Day14 extends Day {
     return hash2Cache.computeIfAbsent(message, (s) -> {
       byte[] hash = computeHash(prefix, count);
       for (int i = 0; i < 2016; i++) {
-        hash = Support.hashToChars(Support.computeHash(hash));
+        hash = MD5.hashToChars(MD5.computeHash(hash));
       }
       return hash;
     });
   }
 
-  String part2() {
+  protected String part2() {
     int index = getLastKeyIndex(data, this::computeHash2);
     return String.valueOf(index);
   }
@@ -91,7 +93,7 @@ public class Day14 extends Day {
   public static void main(String[] args) {
     var day = new Day14() {
       @Override
-      String getData() {
+      protected String getData() {
         return "abc";
       }
     };

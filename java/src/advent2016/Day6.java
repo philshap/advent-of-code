@@ -1,5 +1,7 @@
 package advent2016;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -30,18 +32,18 @@ public class Day6 extends Day {
         .collect(Support.collectToString());
   }
 
-  String part1() {
+  protected String part1() {
     return readMessage(input, Map.Entry.<Character, Integer>comparingByValue().reversed());
   }
 
-  String part2() {
+  protected String part2() {
     return readMessage(input, Map.Entry.comparingByValue());
   }
 
   public static void main(String[] args) {
     var day = new Day6() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             eedadn
             drvtee
