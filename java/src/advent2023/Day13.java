@@ -1,14 +1,15 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
-public class Day13 implements Day {
-    @Override
-    public int number() {
-        return 13;
+public class Day13 extends Day {
+    public Day13() {
+        super(13);
     }
 
     record Pattern(List<String> rows, List<String> columns, int mirrorRow, int mirrorCol) {
@@ -117,7 +118,7 @@ public class Day13 implements Day {
                                                #####.##.
                                                ..##..###
                                                #....#..#""");
-        var day = new Day13();
+        var day = new Day13() {protected String getData() {return "";}};
         System.out.println(day.part1(input).equals("405"));
         System.out.println(day.part2(input).equals("400"));
     }

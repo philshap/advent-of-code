@@ -1,5 +1,7 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -7,10 +9,9 @@ import java.util.List;
 import java.util.PriorityQueue;
 import java.util.stream.Stream;
 
-public class Day17 implements Day {
-    @Override
-    public int number() {
-        return 17;
+public class Day17 extends Day {
+    public Day17() {
+        super(17);
     }
 
     record Pos(int x, int y) {
@@ -144,7 +145,7 @@ public class Day17 implements Day {
                                                1224686865563
                                                2546548887735
                                                4322674655533""");
-        var day = new Day17();
+        var day = new Day17() {protected String getData() {return "";}};
         System.out.println(day.part1(input));
     }
 }

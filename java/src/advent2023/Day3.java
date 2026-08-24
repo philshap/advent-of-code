@@ -1,14 +1,15 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.*;
 import java.util.Map.Entry;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-public class Day3 implements Day {
-    @Override
-    public int number() {
-        return 3;
+public class Day3 extends Day {
+    public Day3() {
+        super(3);
     }
 
     record Pos(int x, int y) {
@@ -95,7 +96,7 @@ public class Day3 implements Day {
                             "......755.",
                             "...$.*....",
                             ".664.598..");
-        System.out.println(new Day3().part1(input));
-        System.out.println(new Day3().part2(input));
+        System.out.println(new Day3() {protected String getData() {return "";}}.part1(input));
+        System.out.println(new Day3() {protected String getData() {return "";}}.part2(input));
     }
 }

@@ -1,5 +1,7 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -10,11 +12,10 @@ import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.groupingBy;
 import static java.util.stream.Collectors.reducing;
 
-public class Day7 implements Day {
+public class Day7 extends Day {
 
-    @Override
-    public int number() {
-        return 7;
+    public Day7() {
+        super(7);
     }
 
     static final List<Character> FACES = List.of('A', 'K', 'Q', 'J', 'T', '9', '8', '7', '6', '5', '4', '3', '2');
@@ -109,7 +110,7 @@ public class Day7 implements Day {
                                                KK677 28
                                                KTJJT 220
                                                QQQJA 483""");
-        Day7 day = new Day7();
+        Day7 day = new Day7() {protected String getData() {return "";}};
         System.out.println(day.part1(input).equals("6440"));
         System.out.println(day.part2(input).equals("5905"));
     }

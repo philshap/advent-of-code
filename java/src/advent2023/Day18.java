@@ -1,13 +1,14 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class Day18 implements Day {
-    @Override
-    public int number() {
-        return 18;
+public class Day18 extends Day {
+    public Day18() {
+        super(18);
     }
 
     record Pos(int x, int y) { }
@@ -108,7 +109,7 @@ public class Day18 implements Day {
                                                U 3 (#a77fa3)
                                                L 2 (#015232)
                                                U 2 (#7a21e3)""");
-        var day = new Day18();
+        var day = new Day18() {protected String getData() {return "";}};
         System.out.println(day.part1(input));
     }
 }

@@ -1,14 +1,15 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.List;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
 
-public class Day1 implements Day {
+public class Day1 extends Day {
 
-    @Override
-    public int number() {
-        return 1;
+    public Day1() {
+        super(1);
     }
 
     static final Pattern NUMBER = Pattern.compile("(\\d)");
@@ -56,7 +57,7 @@ public class Day1 implements Day {
     }
 
     public static void main(String[] args) {
-        Day day = new Day1();
+        Day day = new Day1() {protected String getData() {return "";}};
         System.out.println(day.part1(List.of("1abc2", "pqr3stu8vwx", "a1b2c3d4e5f", "treb7uchet")));
         System.out.println(day.part2(List.of("two1nine", "eightwothree", "abcone2threexyz", "xtwone3four",
                                              "4nineeightseven2", "zoneight234", "7pqrstsixteen")));

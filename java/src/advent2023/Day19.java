@@ -1,5 +1,7 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -8,10 +10,9 @@ import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.stream.Collectors;
 
-public class Day19 implements Day {
-    @Override
-    public int number() {
-        return 19;
+public class Day19 extends Day {
+    public Day19() {
+        super(19);
     }
 
     record Part(Map<String, Integer> categories) {
@@ -100,7 +101,7 @@ public class Day19 implements Day {
                                                {x=2036,m=264,a=79,s=2244}
                                                {x=2461,m=1339,a=466,s=291}
                                                {x=2127,m=1623,a=2188,s=1013}""");
-        var day = new Day19();
+        var day = new Day19() {protected String getData() {return "";}};
         System.out.print(day.part1(input).equals("19114"));
     }
 }

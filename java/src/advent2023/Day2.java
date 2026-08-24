@@ -1,15 +1,16 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-public class Day2 implements Day {
+public class Day2 extends Day {
 
-    @Override
-    public int number() {
-        return 2;
+    public Day2() {
+        super(2);
     }
 
     record Game(int id, Map<String, Integer> maxColor) {
@@ -52,7 +53,7 @@ public class Day2 implements Day {
     }
 
     public static void main(String[] args) {
-        Day day = new Day2();
+        Day day = new Day2() {protected String getData() {return "";}};
         List<String> input = List.of("Game 1: 3 blue, 4 red; 1 red, 2 green, 6 blue; 2 green",
                                      "Game 2: 1 blue, 2 green; 3 green, 4 blue, 1 red; 1 green, 1 blue",
                                      "Game 3: 8 green, 6 blue, 20 red; 5 blue, 4 red, 13 green; 5 green, 1 red",

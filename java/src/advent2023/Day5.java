@@ -1,5 +1,7 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -7,10 +9,9 @@ import java.util.Objects;
 import java.util.regex.Pattern;
 import java.util.stream.LongStream;
 
-public class Day5 implements Day {
-    @Override
-    public int number() {
-        return 5;
+public class Day5 extends Day {
+    public Day5() {
+        super(5);
     }
 
     record Range(long destination, long source, long length) {
@@ -116,6 +117,6 @@ public class Day5 implements Day {
                 humidity-to-location map:
                 60 56 37
                 56 93 4""".split("\\n"));
-        System.out.println(new Day5().part1(input));
+        System.out.println(new Day5() {protected String getData() {return "";}}.part1(input));
     }
 }

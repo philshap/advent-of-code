@@ -1,15 +1,16 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.List;
 import java.util.Map;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-public class Day8 implements Day {
-    @Override
-    public int number() {
-        return 8;
+public class Day8 extends Day {
+    public Day8() {
+        super(8);
     }
 
     record Exits(String left, String right) {
@@ -82,7 +83,7 @@ public class Day8 implements Day {
                                                22C = (22Z, 22Z)
                                                22Z = (22B, 22B)
                                                XXX = (XXX, XXX)""");
-        var day = new Day8();
+        var day = new Day8() {protected String getData() {return "";}};
         System.out.println(day.part2(input).equals("6"));
     }
 }

@@ -1,15 +1,16 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public class Day10 implements Day {
-    @Override
-    public int number() {
-        return 10;
+public class Day10 extends Day {
+    public Day10() {
+        super(10);
     }
 
     record Pos(int x, int y) {}
@@ -130,7 +131,7 @@ public class Day10 implements Day {
                                                L|7||
                                                -L-J|
                                                L|-JF""");
-        var day = new Day10();
+        var day = new Day10() {protected String getData() {return "";}};
         System.out.println(day.part1(input));
 
         var input2 = Support.splitInput("""

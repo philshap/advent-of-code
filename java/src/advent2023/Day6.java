@@ -1,13 +1,14 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.List;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 
-public class Day6 implements Day {
-    @Override
-    public int number() {
-        return 6;
+public class Day6 extends Day {
+    public Day6() {
+        super(6);
     }
 
     record Races(List<Integer> times, List<Integer> distances) {
@@ -93,7 +94,7 @@ public class Day6 implements Day {
         List<String> input = Support.splitInput("""                                   
                                                 Time:      7  15   30
                                                 Distance:  9  40  200""");
-        Day6 day = new Day6();
+        Day6 day = new Day6() {protected String getData() {return "";}};
         System.out.println(day.part1(input).equals("288"));
         System.out.println(day.part2(input).equals("71503"));
     }

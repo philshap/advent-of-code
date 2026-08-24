@@ -1,14 +1,15 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-public class Day12 implements Day {
-    @Override
-    public int number() {
-        return 12;
+public class Day12 extends Day {
+    public Day12() {
+        super(12);
     }
 
     // For pattern, find indexes of all ?s = missing[]
@@ -41,7 +42,7 @@ public class Day12 implements Day {
         if (groupTotal - numFixed == 0) {
             return 1;
         }
-        return Support.combinations(missing, groupTotal - numFixed)
+        return Combinations.combinations(missing, groupTotal - numFixed)
                       .map(indexes -> generateData(template, indexes))
                       .filter(data -> groupPattern.matcher(data).matches())
                       .count();
@@ -77,7 +78,7 @@ public class Day12 implements Day {
                                                ????.######..#####. 1,6,5
                                                ?###???????? 3,2,1
                                                ?.#.?...#.?.? 1,1""");
-        var day = new Day12();
+        var day = new Day12() {protected String getData() {return "";}};
         System.out.print(day.part1(input).equals("22"));
     }
 }

@@ -1,5 +1,7 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -8,10 +10,9 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 
-public class Day15 implements Day {
-    @Override
-    public int number() {
-        return 15;
+public class Day15 extends Day {
+    public Day15() {
+        super(15);
     }
 
     static int hash(String s) {
@@ -93,7 +94,7 @@ public class Day15 implements Day {
 
     public static void main(String[] args) {
         var input = List.of("rn=1,cm-,qp=3,cm=2,qp-,pc=4,ot=9,ab=5,pc-,pc=6,ot=7");
-        var day = new Day15();
+        var day = new Day15() {protected String getData() {return "";}};
         System.out.println(day.part1(input).equals("1320"));
         System.out.println(day.part2(input).equals("145"));
     }

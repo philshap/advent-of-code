@@ -1,11 +1,12 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.List;
 
-public class Day9 implements Day {
-    @Override
-    public int number() {
-        return 9;
+public class Day9 extends Day {
+    public Day9() {
+        super(9);
     }
 
     interface Extend {
@@ -43,7 +44,7 @@ public class Day9 implements Day {
                                        0 3 6 9 12 15
                                        1 3 6 10 15 21
                                        10 13 16 21 30 45""");
-        var day = new Day9();
+        var day = new Day9() {protected String getData() {return "";}};
         System.out.println(day.part1(input));
         System.out.println(day.part2(input));
     }

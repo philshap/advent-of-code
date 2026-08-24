@@ -1,5 +1,7 @@
 package advent2023;
 
+import aoc.common.*;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -8,10 +10,9 @@ import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-public class Day4 implements Day {
-    @Override
-    public int number() {
-        return 4;
+public class Day4 extends Day {
+    public Day4() {
+        super(4);
     }
 
     static final Pattern NUMBER = Pattern.compile("(\\d+)");
@@ -68,6 +69,6 @@ public class Day4 implements Day {
                             "Card 4: 41 92 73 84 69 | 59 84 76 51 58  5 54 83",
                             "Card 5: 87 83 26 28 32 | 88 30 70 12 93 22 82 36",
                             "Card 6: 31 18 13 56 72 | 74 77 10 23 35 67 36 11");
-        System.out.println(new Day4().part2(input));
+        System.out.println(new Day4() {protected String getData() {return "";}}.part2(input));
     }
 }
