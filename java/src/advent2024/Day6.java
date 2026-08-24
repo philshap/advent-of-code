@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -74,12 +76,12 @@ public class Day6 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return String.valueOf(Lab.fromInput(input).guardPatrol().size());
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     Lab lab = Lab.fromInput(input);
     // Look for loops, only check spaces the guard will visit on his patrol.
     long count = lab.guardPatrol().stream().parallel().filter(lab::isLoop).count();
@@ -89,7 +91,7 @@ public class Day6 extends Day {
   public static void main(String[] args) {
     var day = new Day6() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             ....#.....
             .........#

@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -37,7 +39,7 @@ public class Day18 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     var xys = Support.integers(data);
     var bytes = Support.partition(xys, 2).map(Pos::new).toList();
     int size = xys.stream().max(Integer::compareTo).orElseThrow() + 1;
@@ -45,7 +47,7 @@ public class Day18 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     var xys = Support.integers(data);
     var bytes = Support.partition(xys, 2).map(Pos::new).toList();
     int size = xys.stream().max(Integer::compareTo).orElseThrow() + 1;

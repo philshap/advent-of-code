@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -42,7 +44,7 @@ public class Day7 extends Day {
     }
   }
   @Override
-  String part1() {
+  protected String part1() {
     long grandTotal = input.stream().map(Equation::fromLine)
                            .filter(equation -> equation.canSolve(false))
                            .mapToLong(Equation::total)
@@ -51,7 +53,7 @@ public class Day7 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     long grandTotal = input.stream().map(Equation::fromLine)
                            .filter(eq -> eq.canSolve(true))
                            .mapToLong(Equation::total)
@@ -62,7 +64,7 @@ public class Day7 extends Day {
   public static void main(String[] args) {
     var day = new Day7() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             190: 10 19
             3267: 81 40 27

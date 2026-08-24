@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -67,20 +69,20 @@ public class Day24 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     var device = Device.fromData(data);
     return String.valueOf(device.run());
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return "";
   }
 
   public static void main(String[] args) {
     var day = new Day24() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             x00: 1
             x01: 1

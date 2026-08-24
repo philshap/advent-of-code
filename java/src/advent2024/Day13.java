@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.List;
 import java.util.function.ToLongFunction;
 import java.util.stream.IntStream;
@@ -55,19 +57,19 @@ public class Day13 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return String.valueOf(totalTokens(Game::prizeTokens1));
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return String.valueOf(totalTokens(Game::prizeTokens2));
   }
 
   public static void main(String[] args) {
     var day = new Day13() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             Button A: X+94, Y+34
             Button B: X+22, Y+67

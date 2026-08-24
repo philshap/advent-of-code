@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -41,7 +43,7 @@ public class Day11 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     var stones = Stream.iterate(Support.longs(data), this::blink)
         .skip(25)
         .findFirst()
@@ -75,7 +77,7 @@ public class Day11 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     var total = Support.longStream(data).map(stone -> countMemo(stone, 75)).sum();
     return String.valueOf(total);
   }

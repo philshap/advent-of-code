@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -82,21 +84,21 @@ public class Day17 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return Program.fromData(data).run().stream()
                   .map(String::valueOf)
                   .collect(Collectors.joining(","));
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return String.valueOf(Program.fromData(data).findInitialA());
   }
 
   public static void main(String[] args) {
     var day = new Day17() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             Register A: 2024
             Register B: 0

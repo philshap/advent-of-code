@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,7 +42,7 @@ public class Day5 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     String[] split = data.split("\n\n");
     List<List<Integer>> rules = Support.partition(Support.integers(split[0]), 2).toList();
     var total = Support.splitInput(split[1]).stream()
@@ -52,7 +54,7 @@ public class Day5 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     String[] split = data.split("\n\n");
     List<List<Integer>> rules = Support.partition(Support.integers(split[0]), 2).toList();
     var total = Support.splitInput(split[1]).stream()
@@ -66,7 +68,7 @@ public class Day5 extends Day {
   public static void main(String[] args) {
     var day = new Day5() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             47|53
             97|13

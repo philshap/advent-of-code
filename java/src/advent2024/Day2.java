@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
@@ -37,7 +39,7 @@ public class Day2 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     long safe = input.stream()
                      .map(Support::integers)
                      .filter(this::safeLevels)
@@ -57,7 +59,7 @@ public class Day2 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     long safe = input.stream()
                      .map(Support::integers)
                      .filter(levels -> dropOne(levels).anyMatch(this::safeLevels))
@@ -69,7 +71,7 @@ public class Day2 extends Day {
   public static void main(String[] args) {
     var day = new Day2() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             7 6 4 2 1
             1 2 7 8 9

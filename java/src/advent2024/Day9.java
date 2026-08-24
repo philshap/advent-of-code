@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
@@ -71,7 +73,7 @@ public class Day9 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return String.valueOf(checksum(compact(read(data))));
   }
 
@@ -101,14 +103,14 @@ public class Day9 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return String.valueOf(checksum(compact2(read(data))));
   }
 
   public static void main(String[] args) {
     var day = new Day9() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             2333133121414131402""";
       }

@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -82,7 +84,7 @@ public class Day14 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     List<Bot> bots = input.stream().map(Bot::new).toList();
     var score = Stream.iterate(bots, this::moveBots)
                       .skip(100)
@@ -140,7 +142,7 @@ public class Day14 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     List<Bot> bots = input.stream().map(Bot::new).toList();
     int iter = 0;
     while (maxConnected(bots) <= 100) {
@@ -154,7 +156,7 @@ public class Day14 extends Day {
   public static void main(String[] args) {
     var day = new Day14(7, 11) {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             p=0,4 v=3,-3
             p=6,3 v=-1,-3

@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -68,19 +70,19 @@ public class Day20 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return String.valueOf(Track.fromInput(input).cheatCount(2));
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return String.valueOf(Track.fromInput(input).cheatCount(20));
   }
 
   public static void main(String[] args) {
     var day = new Day20() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             ###############
             #...#...#.....#

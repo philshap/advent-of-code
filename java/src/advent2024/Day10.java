@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -40,19 +42,19 @@ public class Day10 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return String.valueOf(TopoMap.fromInput(input, false).countTrails());
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return String.valueOf(TopoMap.fromInput(input, true).countTrails());
   }
 
   public static void main(String[] args) {
     var day = new Day10() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             89010123
             78121874

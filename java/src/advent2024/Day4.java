@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.BiFunction;
@@ -49,7 +51,7 @@ public class Day4 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return String.valueOf(total(this::countMatches));
   }
 
@@ -70,14 +72,14 @@ public class Day4 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return String.valueOf(total(this::countMatches2));
   }
 
   public static void main(String[] args) {
     var day = new Day4() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             MMMSXXMASM
             MSAMXMSMSA

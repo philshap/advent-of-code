@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -73,19 +75,19 @@ public class Day12 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return String.valueOf(totalCost(Plot::sides));
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return String.valueOf(totalCost(Plot::corners));
   }
 
   public static void main(String[] args) {
     var day = new Day12() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             RRRRIICCFF
             RRRRIICCCF

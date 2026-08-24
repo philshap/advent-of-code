@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -24,7 +26,7 @@ public class Day22 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     var total = Support.longStream(data)
                        .map(initial ->
                                 Stream.iterate(initial, Day22::next)
@@ -70,7 +72,7 @@ public class Day22 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     var mergedPriceMap = Support.longStream(data)
                                 .boxed()
                                 .parallel()
@@ -85,7 +87,7 @@ public class Day22 extends Day {
   public static void main(String[] args) {
     var day = new Day22() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             1
             10
@@ -96,7 +98,7 @@ public class Day22 extends Day {
     System.out.println(day.part1().equals("37327623"));
     var day2 = new Day22() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             1
             2

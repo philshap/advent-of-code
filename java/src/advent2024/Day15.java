@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -119,19 +121,19 @@ public class Day15 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     return String.valueOf(gpsSum(Warehouse.fromData(data, false)));
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return String.valueOf(gpsSum(Warehouse.fromData(data, true)));
   }
 
   public static void main(String[] args) {
     var day = new Day15() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             ##########
             #..O..O.O#

@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -40,7 +42,7 @@ public class Day8 extends Day {
       return
           antennaGroups.stream()
                        .flatMap(positions ->
-                                    Support.combinations(positions, 2)
+                                    Combinations.combinations(positions, 2)
                                            .flatMap(extend))
                        .distinct()
                        .count();
@@ -63,13 +65,13 @@ public class Day8 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     City city = City.fromInput(input);
     return String.valueOf(city.countAntiNodes(city::extend1));
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     City city = City.fromInput(input);
     return String.valueOf(city.countAntiNodes(city::extend2));
   }
@@ -77,7 +79,7 @@ public class Day8 extends Day {
   public static void main(String[] args) {
     var day = new Day8() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             ............
             ........0...

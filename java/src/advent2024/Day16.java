@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -103,13 +105,13 @@ public class Day16 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     var maze = Maze.fromInput(input);
     return String.valueOf(maze.lowPathLengthScore().l());
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     var maze = Maze.fromInput(input);
     return String.valueOf(maze.lowPathLengthScore().r());
   }
@@ -117,7 +119,7 @@ public class Day16 extends Day {
   public static void main(String[] args) {
     var day = new Day16() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             #################
             #...#...#...#..E#

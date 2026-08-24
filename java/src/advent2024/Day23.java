@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -82,7 +84,7 @@ public class Day23 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     var network = Network.fromData(data);
     Set<Set<Node>> sets =
         network.map.keySet().stream()
@@ -93,7 +95,7 @@ public class Day23 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     Set<Node> largest = Network.fromData(data)
                                .findCliques().stream()
                                .max(Comparator.comparingInt(Set::size)).orElseThrow();
@@ -103,7 +105,7 @@ public class Day23 extends Day {
   public static void main(String[] args) {
     var day = new Day23() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             kh-tc
             qp-kh

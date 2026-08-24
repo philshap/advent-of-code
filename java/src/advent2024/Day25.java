@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -41,7 +43,7 @@ public class Day25 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     List<Heights> keys = new ArrayList<>();
     List<Heights> locks = new ArrayList<>();
     Arrays.stream(data.split("\n\n"))
@@ -58,14 +60,14 @@ public class Day25 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     return "";
   }
 
   public static void main(String[] args) {
     var day = new Day25() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             #####
             .####

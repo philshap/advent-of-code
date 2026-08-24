@@ -1,5 +1,7 @@
 package advent2024;
 
+import aoc.common.*;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -46,7 +48,7 @@ public class Day19 extends Day {
   }
 
   @Override
-  String part1() {
+  protected String part1() {
     var split = data.split("\n\n");
     var onsen = Onsen.fromInput(split[0]);
     var count = Support.splitInput(split[1]).stream().filter(onsen::anyMatches).count();
@@ -54,7 +56,7 @@ public class Day19 extends Day {
   }
 
   @Override
-  String part2() {
+  protected String part2() {
     var split = data.split("\n\n");
     var onsen = Onsen.fromInput(split[0]);
     var count = Support.splitInput(split[1]).stream().mapToLong(onsen::countMatches).sum();
@@ -64,7 +66,7 @@ public class Day19 extends Day {
   public static void main(String[] args) {
     var day = new Day19() {
       @Override
-      String getData() {
+      protected String getData() {
         return """
             r, wr, b, g, bwu, rb, gb, br
 
