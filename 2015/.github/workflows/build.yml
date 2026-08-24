@@ -1,0 +1,31 @@
+name: Build and test
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+
+      - name: Compile
+        # Exclude Day12 as it uses gson library
+        run: find src -name \*.java | xargs javac -d out
+
+      - name: Run tests
+        run: java -cp out advent2015.Main test | tee output.log
+
+      - name: Check test output
+        run: |
+          if grep -q FAIL output.log; then
+            echo Test FAIL
+            exit 1
+          fi
