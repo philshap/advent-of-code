@@ -43,8 +43,10 @@ CI (`.github/workflows/build.yml`) compiles everything and runs every year's tes
 
 ## Clojure (2015, 2018, 2020, 2021)
 
-Each Clojure year keeps its own `deps.edn`; inputs are committed as `src/dayN-input.txt`
-and read by relative path, so run from inside the year directory:
+Each Clojure year keeps its own `deps.edn`; solutions read their puzzle input from
+`src/dayN-input.txt` by relative path. Per the AoC guidelines these input files are
+not committed (gitignored) — save your own inputs there. Run from inside the year
+directory:
 
 ```shell
 cd 2021 && clj -X main/-main
@@ -52,8 +54,8 @@ cd 2021 && clj -X main/-main
 
 Start a new day by copying `src/template.clj`.
 
-Note: the 2015 Clojure days reference `src/dayN-input.txt` files that were never
-committed, so they don't currently run.
+Note: no local input files survive for the 2015 Clojure days, so they don't run
+until inputs are saved to `2015/src/dayN-input.txt`.
 
 ## Emacs Lisp (2019)
 

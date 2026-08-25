@@ -3,6 +3,10 @@ out/
 *.iml
 .DS_Store
 resources/cache/
+day*-input.txt
+*.input
+.clj-kondo/
+.lsp/
 *~
 \#*\#
 .\#*
