@@ -137,7 +137,7 @@ public class Day10 extends Day {
     return String.valueOf(output.get(0) * output.get(1) * output.get(2));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Day10 day = new Day10() {
       @Override
       protected String getData() {

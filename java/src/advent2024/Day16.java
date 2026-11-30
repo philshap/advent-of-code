@@ -116,7 +116,7 @@ public class Day16 extends Day {
     return String.valueOf(maze.lowPathLengthScore().r());
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day16() {
       @Override
       protected String getData() {
@@ -140,7 +140,6 @@ public class Day16 extends Day {
             #################""";
       }
     };
-    System.out.println(day.part1().equals("11048"));
-    System.out.println(day.part2().equals("64"));
+    day.run("11048", "64");
   }
 }

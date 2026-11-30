@@ -88,7 +88,7 @@ public class Day6 extends Day {
     return String.valueOf(count);
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day6() {
       @Override
       protected String getData() {
@@ -105,7 +105,6 @@ public class Day6 extends Day {
             ......#...""";
       }
     };
-    System.out.println(day.part1().equals("41"));
-    System.out.println(day.part2().equals("6"));
+    day.run("41", "6");
   }
 }

@@ -113,14 +113,14 @@ public class Day14 extends Day {
     }
 
     @Override
-    public String part1(List<String> input) {
+    public String part1() {
         var platform = Platform.fromInput(input);
         platform.tiltNorth();
         return String.valueOf(platform.totalLoad());
     }
 
     @Override
-    public String part2(List<String> input) {
+    public String part2() {
         Map<Platform, Platform> cache = new LinkedHashMap<>();
         var platform = Platform.fromInput(input);
         int size = 0;
@@ -146,20 +146,22 @@ public class Day14 extends Day {
         return String.valueOf(cache.get(keys[(index) + loopStart]).totalLoad());
     }
 
-    public static void main(String[] args) {
-        var input = Support.splitInput("""
-                                               O....#....
-                                               O.OO#....#
-                                               .....##...
-                                               OO.#O....O
-                                               .O.....O#.
-                                               O.#..O.#.#
-                                               ..O..#O..O
-                                               .......O..
-                                               #....###..
-                                               #OO..#....""");
-        var day = new Day14() {protected String getData() {return "";}};
-        System.out.println(day.part1(input).equals("136"));
-        System.out.println(day.part2(input).equals("64"));
+    static void main() {
+      var day = new Day14() {
+        protected String getData() {
+          return """
+              O....#....
+              O.OO#....#
+              .....##...
+              OO.#O....O
+              .O.....O#.
+              O.#..O.#.#
+              ..O..#O..O
+              .......O..
+              #....###..
+              #OO..#....""";
+        }
+      };
+      day.run("136", "64");
     }
 }

@@ -31,7 +31,7 @@ public class Day15 extends Day {
     }
 
     @Override
-    public String part1(List<String> input) {
+    public String part1() {
         int sum = Arrays.stream(input.getFirst().split(",")).mapToInt(Day15::hash).sum();
         return String.valueOf(sum);
     }
@@ -72,7 +72,7 @@ public class Day15 extends Day {
     }
 
     @Override
-    public String part2(List<String> input) {
+    public String part2() {
         Map<Integer, Box> boxes = new HashMap<>();
         Function<String, Box> getBox = label -> boxes.computeIfAbsent(hash(label), key -> new Box(new ArrayList<>()));
         Arrays.stream(input.getFirst().split(","))
@@ -92,10 +92,12 @@ public class Day15 extends Day {
         return String.valueOf(total);
     }
 
-    public static void main(String[] args) {
-        var input = List.of("rn=1,cm-,qp=3,cm=2,qp-,pc=4,ot=9,ab=5,pc-,pc=6,ot=7");
-        var day = new Day15() {protected String getData() {return "";}};
-        System.out.println(day.part1(input).equals("1320"));
-        System.out.println(day.part2(input).equals("145"));
+    static void main() {
+      var day = new Day15() {
+        protected String getData() {
+          return "rn=1,cm-,qp=3,cm=2,qp-,pc=4,ot=9,ab=5,pc-,pc=6,ot=7";
+        }
+      };
+      day.run("1320", "145");
     }
 }

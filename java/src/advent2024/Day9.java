@@ -107,7 +107,7 @@ public class Day9 extends Day {
     return String.valueOf(checksum(compact2(read(data))));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day9() {
       @Override
       protected String getData() {
@@ -115,7 +115,6 @@ public class Day9 extends Day {
             2333133121414131402""";
       }
     };
-    System.out.println(day.part1().equals("1928"));
-    System.out.println(day.part2().equals("2858"));
+    day.run("1928", "2858");
   }
 }

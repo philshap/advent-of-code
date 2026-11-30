@@ -48,19 +48,19 @@ class Day1 extends Day {
     return String.valueOf(similarity);
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day1() {
-      String getData(int day) {
+      @Override
+      protected String getData() {
         return """
-        3   4
-        4   3
-        2   5
-        1   3
-        3   9
-        3   3""";
+            3   4
+            4   3
+            2   5
+            1   3
+            3   9
+            3   3""";
       }
     };
-    System.out.println(day.part1().equals("11"));
-    System.out.println(day.part2().equals("31"));
+    day.run("11", "31");
   }
 }

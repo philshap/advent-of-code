@@ -94,31 +94,33 @@ public class Day16 extends Day {
     }
 
     @Override
-    public String part1(List<String> input) {
+    public String part1() {
         var count = Grid.fromInput(input).countEnergized(new Beam(new Pos(0, 0), Dir.E));
         return String.valueOf(count);
     }
 
     @Override
-    public String part2(List<String> input) {
+    public String part2() {
         var count = Grid.fromInput(input).findMaxEnergized();
         return String.valueOf(count);
     }
 
-    public static void main(String[] args) {
-        var input = Support.splitInput("""
-                                               .|...\\....
-                                               |.-.\\.....
-                                               .....|-...
-                                               ........|.
-                                               ..........
-                                               .........\\
-                                               ..../.\\\\..
-                                               .-.-/..|..
-                                               .|....-|.\\
-                                               ..//.|....""");
-        var day = new Day16() {protected String getData() {return "";}};
-        System.out.println(day.part1(input).equals("46"));
-        System.out.println(day.part2(input).equals("51"));
+    static void main() {
+      var day = new Day16() {
+        protected String getData() {
+          return """
+              .|...\\....
+              |.-.\\.....
+              .....|-...
+              ........|.
+              ..........
+              .........\\
+              ..../.\\\\..
+              .-.-/..|..
+              .|....-|.\\
+              ..//.|....""";
+        }
+      };
+      day.run("46", "51");
     }
 }

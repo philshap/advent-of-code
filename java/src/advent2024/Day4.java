@@ -76,7 +76,7 @@ public class Day4 extends Day {
     return String.valueOf(total(this::countMatches2));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day4() {
       @Override
       protected String getData() {
@@ -93,7 +93,6 @@ public class Day4 extends Day {
             MXMXAXMASX""";
       }
     };
-    System.out.println(day.part1().equals("18"));
-    System.out.println(day.part2().equals("9"));
+    day.run("18", "9");
   }
 }

@@ -42,7 +42,7 @@ public class Day1 extends Day {
   protected String part1() {
     var pos = new Pos(0, 0);
     var dir = Dir.N;
-    for (String s : data.split(", ")) {
+    for (String s : data.trim().split(", ")) {
       dir = dir.turn(s.substring(0, 1));
       pos = pos.move(dir, Integer.parseInt(s.substring(1)));
     }
@@ -53,7 +53,7 @@ public class Day1 extends Day {
     var pos = new Pos(0, 0);
     var dir = Dir.N;
     Set<Pos> seen = new HashSet<>();
-    for (String s : data.split(", ")) {
+    for (String s : data.trim().split(", ")) {
       dir = dir.turn(s.substring(0, 1));
       for (int i = 0; i < Integer.parseInt(s.substring(1)); i++) {
         pos = pos.move(dir, 1);
@@ -65,7 +65,7 @@ public class Day1 extends Day {
     return "no solution found";
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Day day = new Day1() {
       @Override
       protected String getData() {

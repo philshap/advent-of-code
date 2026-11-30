@@ -84,19 +84,8 @@ public class Day22 extends Day {
     return String.valueOf(max);
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day22() {
-      @Override
-      protected String getData() {
-        return """
-            1
-            10
-            100
-            2024""";
-      }
-    };
-    System.out.println(day.part1().equals("37327623"));
-    var day2 = new Day22() {
       @Override
       protected String getData() {
         return """
@@ -106,6 +95,6 @@ public class Day22 extends Day {
             2024""";
       }
     };
-    System.out.println(day2.part2().equals("23"));
+    day.run("37990510", "23");
   }
 }

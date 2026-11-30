@@ -76,7 +76,7 @@ public class Day8 extends Day {
     return String.valueOf(city.countAntiNodes(city::extend2));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day8() {
       @Override
       protected String getData() {
@@ -95,7 +95,6 @@ public class Day8 extends Day {
             ............""";
       }
     };
-    System.out.println(day.part1().equals("14"));
-    System.out.println(day.part2().equals("34"));
+    day.run("14", "34");
   }
 }

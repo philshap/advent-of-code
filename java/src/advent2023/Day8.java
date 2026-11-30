@@ -29,7 +29,7 @@ public class Day8 extends Day {
     }
 
     @Override
-    public String part1(List<String> input) {
+    public String part1() {
         String turns = input.getFirst();
         var map = parseMap(input.subList(2, input.size()));
         int step = 0;
@@ -60,7 +60,7 @@ public class Day8 extends Day {
     }
 
     @Override
-    public String part2(List<String> input) {
+    public String part2() {
         String turns = input.getFirst();
         var map = parseMap(input.subList(2, input.size()));
         long lcm = map.keySet().stream()
@@ -71,19 +71,17 @@ public class Day8 extends Day {
         return String.valueOf(lcm);
     }
 
-    public static void main(String[] args) {
-        var input = Support.splitInput("""
-                                               LR
-                                                                                              
-                                               11A = (11B, XXX)
-                                               11B = (XXX, 11Z)
-                                               11Z = (11B, XXX)
-                                               22A = (22B, XXX)
-                                               22B = (22C, 22C)
-                                               22C = (22Z, 22Z)
-                                               22Z = (22B, 22B)
-                                               XXX = (XXX, XXX)""");
-        var day = new Day8() {protected String getData() {return "";}};
-        System.out.println(day.part2(input).equals("6"));
+    static void main() {
+      var day = new Day8() {
+        protected String getData() {
+          return """
+              LLR
+
+              AAA = (BBB, BBB)
+              BBB = (AAA, ZZZ)
+              ZZZ = (ZZZ, ZZZ)""";
+        }
+      };
+      day.run("6", "6");
     }
 }

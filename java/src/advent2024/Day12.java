@@ -84,7 +84,7 @@ public class Day12 extends Day {
     return String.valueOf(totalCost(Plot::corners));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day12() {
       @Override
       protected String getData() {
@@ -101,7 +101,6 @@ public class Day12 extends Day {
             MMMISSJEEE""";
       }
     };
-    System.out.println(day.part1().equals("1930"));
-    System.out.println(day.part2().equals("1206"));
+    day.run("1930", "1206");
   }
 }

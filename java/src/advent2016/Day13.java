@@ -18,6 +18,9 @@ public class Day13 extends Day {
   static final int WALL = -1;
   static final int EMPTY = -2;
 
+  int targetX = 31;
+  int targetY = 39;
+
   static int input;
 
   record Pos(int x, int y) {
@@ -72,16 +75,28 @@ public class Day13 extends Day {
   }
 
   protected String part1() {
-    input = Integer.parseInt(data);
-    var target = new Pos(31, 39);
+    input = Support.integers(data).getFirst();
+    var target = new Pos(targetX, targetY);
     var floor = navigateUntil(walk -> walk.pos.equals(target));
     return String.valueOf(floor.get(target));
   }
 
   protected String part2() {
-    input = Integer.parseInt(data);
+    input = Support.integers(data).getFirst();
     var floor = navigateUntil(walk -> walk.distance == 50);
     long count = floor.values().stream().filter(x -> x != WALL && x != EMPTY).count();
     return String.valueOf(count);
+  }
+
+  static void main() {
+    var day = new Day13() {
+      @Override
+      protected String getData() {
+        return "10";
+      }
+    };
+    day.targetX = 7;
+    day.targetY = 4;
+    day.run("11", "151");
   }
 }

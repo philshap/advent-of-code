@@ -63,4 +63,19 @@ public class Day4 extends Day {
         .findFirst();
     return String.valueOf(poleObjects.orElseThrow().sectorId);
   }
+
+  static void main() {
+    Day day = new Day4() {
+      @Override
+      protected String getData() {
+        return """
+            aaaaa-bbb-z-y-x-123[abxyz]
+            a-b-c-d-e-f-g-h-987[abcde]
+            not-a-real-room-404[oarel]
+            totally-real-room-200[decoy]
+            rsvxltspi-sfnigx-wxsveki-984[sixve]""";
+      }
+    };
+    day.run("2498", "984");
+  }
 }

@@ -92,26 +92,28 @@ public class Day7 extends Day {
     }
 
     @Override
-    public String part1(List<String> input) {
+    public String part1() {
         int winnings = getWinnings(input, false);
         return String.valueOf(winnings);
     }
 
     @Override
-    public String part2(List<String> input) {
+    public String part2() {
         int winnings = getWinnings(input, true);
         return String.valueOf(winnings);
     }
 
-    public static void main(String[] args) {
-        var input = Support.splitInput("""
-                                               32T3K 765
-                                               T55J5 684
-                                               KK677 28
-                                               KTJJT 220
-                                               QQQJA 483""");
-        Day7 day = new Day7() {protected String getData() {return "";}};
-        System.out.println(day.part1(input).equals("6440"));
-        System.out.println(day.part2(input).equals("5905"));
+    static void main() {
+      Day7 day = new Day7() {
+        protected String getData() {
+          return """
+              32T3K 765
+              T55J5 684
+              KK677 28
+              KTJJT 220
+              QQQJA 483""";
+        }
+      };
+      day.run("6440", "5905");
     }
 }

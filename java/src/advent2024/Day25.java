@@ -64,7 +64,7 @@ public class Day25 extends Day {
     return "";
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day25() {
       @Override
       protected String getData() {
@@ -110,6 +110,6 @@ public class Day25 extends Day {
             #####""";
       }
     };
-    System.out.println(day.part1().equals("3"));
+    day.run("3", "");
   }
 }

@@ -82,9 +82,13 @@ public class Day11 extends Day {
     return String.valueOf(total);
   }
 
-  public static void main(String[] args) {
-    var day = new Day11();
-    System.out.println(day.part1().equals("213625"));
-    System.out.println(day.part2().equals("252442982856820"));
+  static void main() {
+    var day = new Day11() {
+      @Override
+      protected String getData() {
+        return "125 17";
+      }
+    };
+    day.run("55312", "65601038650482");
   }
 }

@@ -68,7 +68,7 @@ public class Day2 extends Day {
     return String.valueOf(safe);
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day2() {
       @Override
       protected String getData() {
@@ -81,7 +81,6 @@ public class Day2 extends Day {
             1 3 6 7 9""";
       }
     };
-    System.out.println(day.part1().equals("2"));
-    System.out.println(day.part2().equals("4"));
+    day.run("2", "4");
   }
 }

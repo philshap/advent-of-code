@@ -12,21 +12,19 @@ public class Day1 extends Day {
         super(1);
     }
 
-    static final Pattern NUMBER = Pattern.compile("(\\d)");
-
     static String reverse(String s) {
         return new StringBuilder(s).reverse().toString();
     }
 
     int findDigit(String s) {
-        return NUMBER.matcher(s).results().map(MatchResult::group).map(Integer::parseInt).findFirst().orElseThrow();
+        return Support.intStream(s).findFirst().orElseThrow();
     }
 
     private int calibrationValue(String s) {
         return findDigit(s) * 10 + findDigit(reverse(s));
     }
 
-    public String part1(List<String> input) {
+    public String part1() {
         int total = input.stream().mapToInt(this::calibrationValue).sum();
         return String.valueOf(total);
     }
@@ -51,15 +49,25 @@ public class Day1 extends Day {
                 findValue(reverse(s), NUMBER_OR_NAME_REVERSED, NAMES_REVERSED);
     }
 
-    public String part2(List<String> input) {
+    public String part2() {
         int total = input.stream().mapToInt(this::calibrationValue2).sum();
         return String.valueOf(total);
     }
 
-    public static void main(String[] args) {
-        Day day = new Day1() {protected String getData() {return "";}};
-        System.out.println(day.part1(List.of("1abc2", "pqr3stu8vwx", "a1b2c3d4e5f", "treb7uchet")));
-        System.out.println(day.part2(List.of("two1nine", "eightwothree", "abcone2threexyz", "xtwone3four",
-                                             "4nineeightseven2", "zoneight234", "7pqrstsixteen")));
+    static void main() {
+      Day1 day = new Day1() {
+        @Override
+        protected String getData() {
+          return """
+              two1nine
+              eightwo1three
+              abcone2threexyz
+              xtwone3four
+              4nineeightseven2
+              zoneight234
+              7pqrstsixteen""";
+        }
+      };
+      day.run("2968", "281");
     }
 }

@@ -26,7 +26,7 @@ public class Day2 extends Day {
   record Pos1(int x, int y) {
 
     static int pin(int val) {
-      return Math.min(Math.max(val, 0), 2);
+      return Math.clamp(val, 0, 2);
     }
 
     Pos1 move(Dir dir) {
@@ -61,7 +61,7 @@ public class Day2 extends Day {
   record Pos2(int x, int y) {
 
     static int pin(int val) {
-      return Math.min(Math.max(val, 0), 4);
+      return Math.clamp(val, 0, 4);
     }
 
     Pos2 move(Dir dir) {
@@ -89,7 +89,7 @@ public class Day2 extends Day {
     return digits.toString();
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day2() {
       @Override
       protected String getData() {

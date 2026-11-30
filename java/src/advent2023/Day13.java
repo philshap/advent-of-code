@@ -90,36 +90,38 @@ public class Day13 extends Day {
     }
 
     @Override
-    public String part1(List<String> input) {
+    public String part1() {
         int total = readPatterns(input).stream().mapToInt(Pattern::mirrorVal).sum();
         return String.valueOf(total);
     }
 
     @Override
-    public String part2(List<String> input) {
+    public String part2() {
         long total = readPatterns(input).stream().mapToInt(Pattern::smudgeMirrorVal).sum();
         return String.valueOf(total);
     }
 
-    public static void main(String[] args) {
-        var input = Support.splitInput("""
-                                               #.##..##.
-                                               ..#.##.#.
-                                               ##......#
-                                               ##......#
-                                               ..#.##.#.
-                                               ..##..##.
-                                               #.#.##.#.
-                                                                                               
-                                               #...##..#
-                                               #....#..#
-                                               ..##..###
-                                               #####.##.
-                                               #####.##.
-                                               ..##..###
-                                               #....#..#""");
-        var day = new Day13() {protected String getData() {return "";}};
-        System.out.println(day.part1(input).equals("405"));
-        System.out.println(day.part2(input).equals("400"));
+    static void main() {
+      var day = new Day13() {
+        protected String getData() {
+          return """
+              #.##..##.
+              ..#.##.#.
+              ##......#
+              ##......#
+              ..#.##.#.
+              ..##..##.
+              #.#.##.#.
+
+              #...##..#
+              #....#..#
+              ..##..###
+              #####.##.
+              #####.##.
+              ..##..###
+              #....#..#""";
+        }
+      };
+      day.run("405", "400");
     }
 }

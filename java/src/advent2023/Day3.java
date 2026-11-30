@@ -76,27 +76,32 @@ public class Day3 extends Day {
     }
 
     @Override
-    public String part1(List<String> input) {
+    public String part1() {
         return String.valueOf(Data.fromInput(input).allPartsSum());
     }
 
     @Override
-    public String part2(List<String> input) {
+    public String part2() {
         return String.valueOf(Data.fromInput(input).gearRatiosSum());
     }
 
-    public static void main(String[] args) {
-        var input = List.of("467..114..",
-                            "...*......",
-                            "..35..633.",
-                            "......#...",
-                            "617*......",
-                            ".....+.58.",
-                            "..592.....",
-                            "......755.",
-                            "...$.*....",
-                            ".664.598..");
-        System.out.println(new Day3() {protected String getData() {return "";}}.part1(input));
-        System.out.println(new Day3() {protected String getData() {return "";}}.part2(input));
+    static void main() {
+      Day3 day = new Day3() {
+        @Override
+        protected String getData() {
+          return """
+              467..114..
+              ...*......
+              ..35..633.
+              ......#...
+              617*......
+              .....+.58.
+              ..592.....
+              ......755.
+              ...$.*....
+              .664.598..""";
+        }
+      };
+      day.run("4361", "467835");
     }
 }

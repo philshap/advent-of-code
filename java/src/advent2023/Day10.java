@@ -64,10 +64,9 @@ public class Day10 extends Day {
         }
 
         private List<Dir> getStartDirs() {
-            return Arrays.stream(Dir.values()).filter(d -> {
-                Character next = map.get(d.move(start));
-                return next != null && d.turn(next) != null;
-            }).toList();
+            return Arrays.stream(Dir.values())
+                    .filter(d -> d.turn(map.getOrDefault(d.move(start), '.')) != null)
+                    .toList();
         }
 
         // Should generate this data from Dir.TURNS
@@ -95,13 +94,13 @@ public class Day10 extends Day {
     }
 
     @Override
-    public String part1(List<String> input) {
+    public String part1() {
         var path = Data.fromInput(input).findPath();
         return String.valueOf(path.size() / 2);
     }
 
     @Override
-    public String part2(List<String> input) {
+    public String part2() {
         var data = Data.fromInput(input);
         var path = data.findPath();
 
@@ -110,8 +109,7 @@ public class Day10 extends Day {
         for (int y = 0; y < input.size(); y++) {
             int pipeCount = 0;
             for (int x = 0; x < input.get(y).length(); x++) {
-                Pos pos = new Pos(x, y);
-                Character pipe = path.get(pos);
+                Character pipe = path.get(new Pos(x, y));
                 if (pipe == null) {
                     if (pipeCount % 2 == 1) {
                         inside++;
@@ -124,27 +122,23 @@ public class Day10 extends Day {
         return String.valueOf(inside);
     }
 
-    public static void main(String[] args) {
-        var input = Support.splitInput("""
-                                               -L|F7
-                                               7S-7|
-                                               L|7||
-                                               -L-J|
-                                               L|-JF""");
-        var day = new Day10() {protected String getData() {return "";}};
-        System.out.println(day.part1(input));
-
-        var input2 = Support.splitInput("""
-                                                .F----7F7F7F7F-7....
-                                                .|F--7||||||||FJ....
-                                                .||.FJ||||||||L7....
-                                                FJL7L7LJLJ||LJ.L-7..
-                                                L--J.L7...LJS7F-7L7.
-                                                ....F-J..F7FJ|L7L7L7
-                                                ....L7.F7||L7|.L7L7|
-                                                .....|FJLJ|FJ|F7|.LJ
-                                                ....FJL-7.||.||||...
-                                                ....L---J.LJ.LJLJ...""");
-        System.out.println(day.part2(input2));
+    static void main() {
+      Day day = new Day10() {
+        @Override
+        protected String getData() {
+          return """
+              .F----7F7F7F7F-7....
+              .|F--7||||||||FJ....
+              .||.FJ||||||||L7....
+              FJL7L7LJLJ||LJ.L-7..
+              L--J.L7...LJS7F-7L7.
+              ....F-J..F7FJ|L7L7L7
+              ....L7.F7||L7|.L7L7|
+              .....|FJLJ|FJ|F7|.LJ
+              ....FJL-7.||.||||...
+              ....L---J.LJ.LJLJ...""";
+        }
+      };
+      day.run("70", "8");
     }
 }

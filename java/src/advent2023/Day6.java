@@ -31,7 +31,7 @@ public class Day6 extends Day {
     }
 
     @Override
-    public String part1(List<String> input) {
+    public String part1() {
         Races races = Races.fromLines(input);
         long product = IntStream.range(0, races.times.size())
                                 .mapToLong(races::numWiningTimes)
@@ -86,16 +86,18 @@ public class Day6 extends Day {
 
 
     @Override
-    public String part2(List<String> input) {
+    public String part2() {
         return String.valueOf(Race2.fromLines(input).waysToWin());
     }
 
-    public static void main(String[] args) {
-        List<String> input = Support.splitInput("""                                   
-                                                Time:      7  15   30
-                                                Distance:  9  40  200""");
-        Day6 day = new Day6() {protected String getData() {return "";}};
-        System.out.println(day.part1(input).equals("288"));
-        System.out.println(day.part2(input).equals("71503"));
+    static void main() {
+      Day6 day = new Day6() {
+        protected String getData() {
+          return """
+              Time:      7  15   30
+              Distance:  9  40  200""";
+        }
+      };
+      day.run("288", "71503");
     }
 }

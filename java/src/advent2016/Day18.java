@@ -65,7 +65,7 @@ public class Day18 extends Day {
     return String.valueOf(totalSafe);
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Day day = new Day18() {
       @Override
       protected String getData() {

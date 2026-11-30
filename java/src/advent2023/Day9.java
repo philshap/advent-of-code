@@ -30,22 +30,24 @@ public class Day9 extends Day {
     }
 
     @Override
-    public String part1(List<String> input) {
+    public String part1() {
         return String.valueOf(getTotal(input, (seq, prev) -> seq.getLast() + prev));
     }
 
     @Override
-    public String part2(List<String> input) {
+    public String part2() {
         return String.valueOf(getTotal(input, (seq, prev) -> seq.getFirst() - prev));
     }
 
-    public static void main(String[] args) {
-        var input = Support.splitInput("""
-                                       0 3 6 9 12 15
-                                       1 3 6 10 15 21
-                                       10 13 16 21 30 45""");
-        var day = new Day9() {protected String getData() {return "";}};
-        System.out.println(day.part1(input));
-        System.out.println(day.part2(input));
+    static void main() {
+      var day = new Day9() {
+        protected String getData() {
+          return """
+              0 3 6 9 12 15
+              1 3 6 10 15 21
+              10 13 16 21 30 45""";
+        }
+      };
+      day.run("114", "2");
     }
 }

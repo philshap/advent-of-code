@@ -10,6 +10,9 @@ import java.util.Set;
 import java.util.stream.Stream;
 
 public class Day18 extends Day {
+
+  int nanosecond = 1024;
+
   protected Day18() {
     super(18);
   }
@@ -43,7 +46,7 @@ public class Day18 extends Day {
     var xys = Support.integers(data);
     var bytes = Support.partition(xys, 2).map(Pos::new).toList();
     int size = xys.stream().max(Integer::compareTo).orElseThrow() + 1;
-    return String.valueOf(findPath(bytes, 1024, size).length);
+    return String.valueOf(findPath(bytes, nanosecond, size).length);
   }
 
   @Override
@@ -65,9 +68,39 @@ public class Day18 extends Day {
     return String.format("%s,%s", pos.x(), pos.y());
   }
 
-  public static void main(String[] args) {
-    var day = new Day18();
-    System.out.println(day.part1().equals("408"));
-    System.out.println(day.part2().equals("45,16"));
+  static void main() {
+    var day = new Day18() {
+      @Override
+      protected String getData() {
+        return """
+            5,4
+            4,2
+            4,5
+            3,0
+            2,1
+            6,3
+            2,4
+            1,5
+            0,6
+            3,3
+            2,6
+            5,1
+            1,2
+            5,5
+            2,5
+            6,5
+            1,4
+            0,4
+            6,4
+            1,1
+            6,1
+            1,0
+            0,5
+            1,6
+            2,0""";
+      }
+    };
+    day.nanosecond = 12;
+    day.run("22", "6,1");
   }
 }

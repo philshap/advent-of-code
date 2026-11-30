@@ -8,8 +8,12 @@ import java.util.stream.Stream;
 
 public class Main {
 
+  private static String dayName(int year, int day) {
+    return "advent%d.Day%d".formatted(year, day);
+  }
+
   private static Stream<String> dayNames(int year) {
-    return IntStream.rangeClosed(1, 25).mapToObj(n -> "advent%d.Day%d".formatted(year, n));
+    return IntStream.rangeClosed(1, 25).mapToObj(n -> dayName(year, n));
   }
 
   private static Optional<Day> newDay(String name) {
@@ -23,17 +27,20 @@ public class Main {
   }
 
   private static void runDays(int year) {
-    dayNames(year).map(Main::newDay).flatMap(Optional::stream).forEach(Day::run);
+    runDays(dayNames(year));
   }
 
-  private static void runDay(int year, int day) {
-    newDay("advent%d.Day%d".formatted(year, day))
-        .ifPresentOrElse(Day::run, () -> System.out.printf("no Day%d for %d%n", day, year));
+  private static void runDays(Stream<String> dayNames) {
+    dayNames.map(Main::newDay).flatMap(Optional::stream).forEach(Day::run);
   }
 
   // Invoke each day's test main: either `static void main()` or `static void main(String[])`.
   private static void testDays(int year) {
-    dayNames(year).forEach(name -> {
+    testDays(dayNames(year));
+  }
+
+  private static void testDays(Stream<String> dayNames) {
+    dayNames.forEach(name -> {
       try {
         Class<?> dayClass = Class.forName(name);
         Method main;
@@ -50,18 +57,20 @@ public class Main {
     });
   }
 
-  public static void main(String[] args) {
-    if (args.length == 0) {
-      System.out.println("usage: aoc.common.Main <year> [<day>|test]");
-      return;
-    }
-    int year = Integer.parseInt(args[0]);
-    if (args.length == 1) {
-      runDays(year);
-    } else if (args[1].equals("test")) {
-      testDays(year);
-    } else {
-      runDay(year, Integer.parseInt(args[1]));
+  static void main(String[] args) {
+    switch (args.length) {
+      case 1 -> runDays(Integer.parseInt(args[0]));
+      case 2 -> {
+        int year = Integer.parseInt(args[0]);
+        if (args[1].equals("test")) {
+          testDays(year);
+        } else {
+          runDays(Stream.of(dayName(year, Integer.parseInt(args[1]))));
+        }
+      }
+      // <year> <day> test
+      case 3 -> testDays(Stream.of(dayName(Integer.parseInt(args[0]), Integer.parseInt(args[1]))));
+      default -> System.out.println("usage: aoc.common.Main <year> [<day>] [test]");
     }
   }
 }

@@ -191,7 +191,7 @@ public class Day21 extends Day {
     return new String(password);
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Day21 day = new Day21() {
       @Override
       protected String getData() {

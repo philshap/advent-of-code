@@ -10,17 +10,11 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class Day14 extends Day {
-  final int height;
-  final int width;
+  int height = 103;
+  int width = 101;
 
   Day14() {
-    this(103, 101);
-  }
-
-  Day14(int height, int width) {
     super(14);
-    this.height = height;
-    this.width = width;
   }
 
   Pos wrap(Pos pos) {
@@ -145,7 +139,8 @@ public class Day14 extends Day {
   protected String part2() {
     List<Bot> bots = input.stream().map(Bot::new).toList();
     int iter = 0;
-    while (maxConnected(bots) <= 100) {
+    int target = bots.size() / 4;
+    while (maxConnected(bots) <= target) {
       bots = moveBots(bots);
       iter++;
     }
@@ -153,8 +148,8 @@ public class Day14 extends Day {
     return String.valueOf(iter);
   }
 
-  public static void main(String[] args) {
-    var day = new Day14(7, 11) {
+  static void main() {
+    var day = new Day14() {
       @Override
       protected String getData() {
         return """
@@ -172,7 +167,8 @@ public class Day14 extends Day {
             p=9,5 v=-3,-3""";
       }
     };
-    System.out.println(day.part1().equals("12"));
-     System.out.println(new Day14().part2());
+    day.width = 7;
+    day.height = 11;
+    day.run("12", "4");
   }
 }

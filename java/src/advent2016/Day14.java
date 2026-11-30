@@ -90,7 +90,7 @@ public class Day14 extends Day {
     return String.valueOf(index);
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day14() {
       @Override
       protected String getData() {

@@ -86,20 +86,22 @@ public class Day17 extends Day {
 
   @Override
   protected String part1() {
-    Path start = new Path(START, data);
+    String passcode = data.trim();
+    Path start = new Path(START, passcode);
     Path end =
         Stream.iterate(List.of(start), this::extendPaths)
             .map(paths -> paths.stream().filter(Path::atEnd).toList())
             .dropWhile(List::isEmpty)
             .findFirst().orElseThrow().getFirst();
-    return end.path.substring(data.length());
+    return end.path.substring(passcode.length());
   }
 
   record Iter(List<Path> paths, List<Path> complete) { }
 
   @Override
   protected String part2() {
-    Path start = new Path(START, data);
+    String passcode = data.trim();
+    Path start = new Path(START, passcode);
     int longest = Stream.iterate(new Iter(List.of(start), List.of()),
             iter -> !iter.paths.isEmpty(),
             iter -> {
@@ -109,10 +111,10 @@ public class Day17 extends Day {
             })
         .toList().getLast().complete.stream()
         .mapToInt(p -> p.path.length()).max().orElseThrow();
-    return String.valueOf(longest - data.length());
+    return String.valueOf(longest - passcode.length());
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day17() {
       @Override
       protected String getData() {

@@ -20,7 +20,7 @@ public class Day19 extends Day {
 
   @Override
   protected String part1() {
-    String[] split = data.split("\n\n");
+    String[] split = data.trim().split("\n\n");
     var replacements = Support.splitInput(split[0]).stream()
         .map(line -> line.split(" => "))
         .map(line -> Pair.of(line[0], line[1]))
@@ -45,7 +45,7 @@ public class Day19 extends Day {
         .map(line -> line.split(" => "))
         .map(line -> Pair.of(line[1], line[0]))
         .toList();
-    String molecule = split[1];
+    String molecule = split[1].trim();
     // Sort queue with shortest molecules first.
     PriorityQueue<Medicine> queue = new PriorityQueue<>(Comparator.comparingInt(Medicine::score));
     queue.add(new Medicine(molecule, 0));

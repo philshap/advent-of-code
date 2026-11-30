@@ -21,7 +21,7 @@ public class Day9 extends Day {
         int count = Integer.parseInt(matcher.group(2));
         int end = matcher.end() + 1;
         String repeat = input.substring(end, end + length);
-        output.append(repeat.repeat(count));
+        output.repeat(repeat, count);
         i = end + length - 1;
       } else {
         output.append(input.charAt(i));
@@ -55,7 +55,7 @@ public class Day9 extends Day {
     return String.valueOf(decompressCount(data));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day9() {
       @Override
       protected String getData() {

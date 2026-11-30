@@ -80,4 +80,22 @@ public class Day7 extends Day {
     var count = input.stream().filter(this::supportsSsl).count();
     return String.valueOf(count);
   }
+
+  static void main() {
+    Day day = new Day7() {
+      @Override
+      protected String getData() {
+        return """
+            abba[mnop]qrst
+            abcd[bddb]xyyx
+            aaaa[qwer]tyui
+            ioxxoj[asdfgh]zxcvbn
+            aba[bab]xyz
+            xyx[xyx]xyx
+            aaa[kek]eke
+            zazbz[bzb]cdb""";
+      }
+    };
+    day.run("2", "3");
+  }
 }

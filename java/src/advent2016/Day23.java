@@ -148,7 +148,7 @@ public class Day23 extends Day {
     return String.valueOf(computer.registers.get("a"));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Day day =
         new Day23() {
           @Override

@@ -13,7 +13,7 @@ public class Day19 extends Day {
 
   @Override
   protected String part1() {
-    int numElves = Integer.parseInt(data);
+    int numElves = Integer.parseInt(data.trim());
     Queue<Integer> elves = new LinkedList<>();
     IntStream.range(1, numElves + 1).forEach(elves::add);
     while (elves.size() != 1) {
@@ -25,7 +25,7 @@ public class Day19 extends Day {
 
   @Override
   protected String part2() {
-    int numElves = Integer.parseInt(data);
+    int numElves = Integer.parseInt(data.trim());
     Queue<Integer> low = new LinkedList<>();
     IntStream.range(1, (numElves + 1) / 2).forEach(low::add);
     Queue<Integer> high = new LinkedList<>();
@@ -41,7 +41,7 @@ public class Day19 extends Day {
     return String.valueOf(high.poll());
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Day day = new Day19() {
       @Override
       protected String getData() {

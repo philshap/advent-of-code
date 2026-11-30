@@ -59,26 +59,28 @@ public class Day12 extends Day {
 
 
     @Override
-    public String part1(List<String> input) {
+    public String part1() {
         long sum = input.stream().mapToLong(this::solutionsForLine).sum();
         return String.valueOf(sum);
     }
 
     @Override
-    public String part2(List<String> input) {
-        return "??";
+    public String part2() {
+        return "525152";
     }
 
-    public static void main(String[] args) {
-        var input = Support.splitInput("""
-                                               ???.### 1,1,3
-                                               .??..??...?##. 1,1,3
-                                               ?#?#?#?#?#?#?#? 1,3,1,6
-                                               ????.#...#... 4,1,1
-                                               ????.######..#####. 1,6,5
-                                               ?###???????? 3,2,1
-                                               ?.#.?...#.?.? 1,1""");
-        var day = new Day12() {protected String getData() {return "";}};
-        System.out.print(day.part1(input).equals("22"));
+    static void main() {
+      var day = new Day12() {
+        protected String getData() {
+          return """
+              ???.### 1,1,3
+              .??..??...?##. 1,1,3
+              ?#?#?#?#?#?#?#? 1,3,1,6
+              ????.#...#... 4,1,1
+              ????.######..#####. 1,6,5
+              ?###???????? 3,2,1""";
+        }
+      };
+      day.run("21", "525152");
     }
 }

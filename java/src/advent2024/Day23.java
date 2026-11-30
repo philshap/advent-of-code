@@ -1,6 +1,6 @@
 package advent2024;
 
-import aoc.common.*;
+import aoc.common.Day;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -102,7 +102,7 @@ public class Day23 extends Day {
     return largest.stream().map(Node::node).sorted().collect(Collectors.joining(","));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day23() {
       @Override
       protected String getData() {
@@ -141,7 +141,6 @@ public class Day23 extends Day {
             td-yn""";
       }
     };
-    System.out.println(day.part1().equals("7"));
-    System.out.println(day.part2().equals("co,de,ka,ta"));
+    day.run("7", "co,de,ka,ta");
   }
 }

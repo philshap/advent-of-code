@@ -66,7 +66,7 @@ public class Day13 extends Day {
     return String.valueOf(totalTokens(Game::prizeTokens2));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day13() {
       @Override
       protected String getData() {
@@ -88,7 +88,6 @@ public class Day13 extends Day {
             Prize: X=18641, Y=10279""";
       }
     };
-    System.out.println(day.part1().equals("480"));
-    System.out.println(day.part2().equals("875318608908"));
+    day.run("480", "875318608908");
   }
 }

@@ -65,7 +65,7 @@ public class Day16 extends Day {
     return d.computeChecksum();
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Day day = new Day16() {
       @Override
       protected String getData() {

@@ -61,7 +61,7 @@ public class Day15 extends Day {
     return String.valueOf(new Sculpture(disks).findDropTick());
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Day day = new Day15() {
       @Override
       protected String getData() {

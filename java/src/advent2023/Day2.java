@@ -2,7 +2,6 @@ package advent2023;
 
 import aoc.common.*;
 
-import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -41,25 +40,27 @@ public class Day2 extends Day {
 
     }
 
-    public String part1(List<String> input) {
+    public String part1() {
         int sum = input.stream().map(Game::fromLine).filter(Game::valid).mapToInt(Game::id).sum();
         return String.valueOf(sum);
     }
 
-    @Override
-    public String part2(List<String> input) {
+    public String part2() {
         int sum = input.stream().map(Game::fromLine).mapToInt(Game::getPower).sum();
         return String.valueOf(sum);
     }
 
-    public static void main(String[] args) {
-        Day day = new Day2() {protected String getData() {return "";}};
-        List<String> input = List.of("Game 1: 3 blue, 4 red; 1 red, 2 green, 6 blue; 2 green",
-                                     "Game 2: 1 blue, 2 green; 3 green, 4 blue, 1 red; 1 green, 1 blue",
-                                     "Game 3: 8 green, 6 blue, 20 red; 5 blue, 4 red, 13 green; 5 green, 1 red",
-                                     "Game 4: 1 green, 3 red, 6 blue; 3 green, 6 red; 3 green, 15 blue, 14 red",
-                                     "Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green");
-        System.out.println(day.part1(input));
-        System.out.println(day.part2(input));
+    static void main() {
+      Day2 day = new Day2() {
+        protected String getData() {
+          return """
+              Game 1: 3 blue, 4 red; 1 red, 2 green, 6 blue; 2 green
+              Game 2: 1 blue, 2 green; 3 green, 4 blue, 1 red; 1 green, 1 blue
+              Game 3: 8 green, 6 blue, 20 red; 5 blue, 4 red, 13 green; 5 green, 1 red
+              Game 4: 1 green, 3 red, 6 blue; 3 green, 6 red; 3 green, 15 blue, 14 red
+              Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green""";
+        }
+      };
+      day.run("8", "2286");
     }
 }

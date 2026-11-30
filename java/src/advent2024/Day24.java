@@ -79,7 +79,7 @@ public class Day24 extends Day {
     return "";
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day24() {
       @Override
       protected String getData() {
@@ -96,7 +96,6 @@ public class Day24 extends Day {
             x02 OR y02 -> z02""";
       }
     };
-    System.out.println(day.part1());
-    System.out.println(day.part2());
+    day.run("4", "");
   }
 }

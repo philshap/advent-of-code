@@ -43,7 +43,7 @@ public class Day5 extends Day {
         .findFirst().orElseThrow();
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day5() {
       @Override
       protected String getData() {

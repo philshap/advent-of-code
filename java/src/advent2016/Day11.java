@@ -171,7 +171,7 @@ public class Day11 extends Day {
     return String.valueOf(minSteps(facility));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Day day = new Day11() {
       @Override
       protected String getData() {

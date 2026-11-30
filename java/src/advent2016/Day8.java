@@ -11,8 +11,8 @@ public class Day8 extends Day {
     super(8);
   }
 
-    static final int WIDTH = 50;
-    static final int HEIGHT = 6;
+    int WIDTH = 50;
+    int HEIGHT = 6;
 
     record Pixel(int x, int y) {}
 
@@ -98,5 +98,22 @@ public class Day8 extends Day {
     protected String part2() {
         display(drawPixels(input));
         return "";
+    }
+
+    static void main() {
+      var day = new Day8() {
+        @Override
+        protected String getData() {
+          return """
+              rect 3x2
+              rotate column x=1 by 1
+              rotate row y=0 by 4
+              rotate column x=1 by 1
+              """;
+        }
+      };
+      day.HEIGHT = 3;
+      day.WIDTH = 7;
+      day.run("6", "");
     }
 }

@@ -1,5 +1,7 @@
 ;;; -*- lexical-binding: t -*-
 
+(require 'cl)
+
 (defun make-moon (x y z)
   (cons (list x y z) (list 0 0 0)))
 
@@ -110,7 +112,8 @@ moons
        (setq system (step-system system)))
      finally return (list x-cycle y-cycle z-cycle))))
 
-(loop-energy moons 100)
+(loop-energy moons 1000)
+
 
 (0 0 (((-1 0 2) 0 0 0) ((2 -10 -7) 0 0 0) ((4 -8 8) 0 0 0) ((3 5 -1) 0 0 0)))
 (18 28 44)
@@ -121,19 +124,21 @@ moons
             (make-moon 2 -7 3)
             (make-moon 9 -8 -3)))
 
-(loop-energy problem1 10000)
+(loop-energy moons2 100)
+
+
 ;; => (2028 5898 4702)
 
 
-;; <x=5, y=13, z=-3>
-;; <x=18, y=-7, z=13>
-;; <x=16, y=3, z=4>
-;; <x=0, y=8, z=8>
+;; <x=10, y=15, z=7>
+;; <x=15, y=10, z=0>
+;; <x=20, y=12, z=3>
+;; <x=0, y=-3, z=13>
 (setq problem1
-      (list (make-moon 5 13 -3)
-            (make-moon 18 -7 13)
-            (make-moon 16 3 4)
-            (make-moon 0 8 8)))
+      (list (make-moon 10 15 7)
+            (make-moon 15 10 0)
+            (make-moon 20 12 3)
+            (make-moon 0 -3 13)))
 
 (loop-energy problem1 1000000)
 ;; => (186028 161428 144624)

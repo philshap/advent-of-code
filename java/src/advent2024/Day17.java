@@ -95,7 +95,7 @@ public class Day17 extends Day {
     return String.valueOf(Program.fromData(data).findInitialA());
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day17() {
       @Override
       protected String getData() {
@@ -107,7 +107,6 @@ public class Day17 extends Day {
             Program: 0,3,5,4,3,0""";
       }
     };
-    System.out.println(day.part1().equals("5,7,3,0"));
-    System.out.println(day.part2().equals("117440"));
+    day.run("5,7,3,0", "117440");
   }
 }

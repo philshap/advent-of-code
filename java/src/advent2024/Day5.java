@@ -65,7 +65,7 @@ public class Day5 extends Day {
     return String.valueOf(total);
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day5() {
       @Override
       protected String getData() {
@@ -100,7 +100,6 @@ public class Day5 extends Day {
             97,13,75,29,47""";
       }
     };
-    System.out.println(day.part1());
-    System.out.println(day.part2());
+    day.run("143", "123");
   }
 }

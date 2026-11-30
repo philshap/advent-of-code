@@ -25,9 +25,8 @@ public class Day6 extends Day {
     }
     return frequencies.stream()
         .map(freq -> freq.entrySet().stream()
-            .sorted(comparator)
+            .min(comparator)
             .map(Map.Entry::getKey)
-            .findFirst()
             .orElseThrow())
         .collect(Support.collectToString());
   }
@@ -40,7 +39,7 @@ public class Day6 extends Day {
     return readMessage(input, Map.Entry.comparingByValue());
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day6() {
       @Override
       protected String getData() {

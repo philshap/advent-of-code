@@ -64,31 +64,33 @@ public class Day11 extends Day {
     }
 
     @Override
-    public String part1(List<String> input) {
+    public String part1() {
         Image image = Image.fromInput(input, 2);
         return String.valueOf(image.allPathsSum());
     }
 
     @Override
-    public String part2(List<String> input) {
+    public String part2() {
         Image image = Image.fromInput(input, 1_000_000);
         return String.valueOf(image.allPathsSum());
     }
 
-    public static void main(String[] args) {
-        var input = Support.splitInput("""
-                                               ...#......
-                                               .......#..
-                                               #.........
-                                               ..........
-                                               ......#...
-                                               .#........
-                                               .........#
-                                               ..........
-                                               .......#..
-                                               #...#.....""");
-        var day = new Day11() {protected String getData() {return "";}};
-        System.out.println(day.part1(input).equals("374"));
-        System.out.println(day.part2(input).equals("82000210"));
+    static void main() {
+      var day = new Day11() {
+        protected String getData() {
+          return """
+              ...#......
+              .......#..
+              #.........
+              ..........
+              ......#...
+              .#........
+              .........#
+              ..........
+              .......#..
+              #...#.....""";
+        }
+      };
+      day.run("374", "82000210");
     }
 }

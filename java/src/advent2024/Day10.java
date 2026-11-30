@@ -51,7 +51,7 @@ public class Day10 extends Day {
     return String.valueOf(TopoMap.fromInput(input, true).countTrails());
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day10() {
       @Override
       protected String getData() {
@@ -66,7 +66,6 @@ public class Day10 extends Day {
             10456732""";
       }
     };
-    System.out.println(day.part1().equals("36"));
-    System.out.println(day.part2().equals("81"));
+    day.run("36", "81");
   }
 }

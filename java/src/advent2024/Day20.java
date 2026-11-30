@@ -1,6 +1,7 @@
 package advent2024;
 
-import aoc.common.*;
+import aoc.common.Day;
+import aoc.common.Pos;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -79,7 +80,7 @@ public class Day20 extends Day {
     return String.valueOf(Track.fromInput(input).cheatCount(20));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day20() {
       @Override
       protected String getData() {
@@ -102,8 +103,8 @@ public class Day20 extends Day {
       }
     };
     minSaved = 1;
-    System.out.println(day.part1().equals("44"));
+    day.run("44", "3081");
     minSaved = 50;
-    System.out.println(day.part2().equals("285"));
+    day.run("1", "285");
   }
 }

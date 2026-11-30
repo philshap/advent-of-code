@@ -70,4 +70,20 @@ public class Day12 extends Day {
     computer.runToEnd();
     return String.valueOf(computer.registers.get("a"));
   }
+
+  static void main() {
+    Day day = new Day12() {
+      @Override
+      protected String getData() {
+        return """
+            cpy 41 a
+            inc a
+            inc a
+            dec a
+            jnz a 2
+            dec a""";
+      }
+    };
+    day.run("42", "42");
+  }
 }

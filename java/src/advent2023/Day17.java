@@ -119,33 +119,36 @@ public class Day17 extends Day {
     // 1461 too high
 
     @Override
-    public String part1(List<String> input) {
+    public String part1() {
 //        int loss = findLeastLoss(input);
 //        return String.valueOf(loss);
         return null;
     }
 
     @Override
-    public String part2(List<String> input) {
+    public String part2() {
         return null;
     }
 
-    public static void main(String[] args) {
-        var input = Support.splitInput("""
-                                               2413432311323
-                                               3215453535623
-                                               3255245654254
-                                               3446585845452
-                                               4546657867536
-                                               1438598798454
-                                               4457876987766
-                                               3637877979653
-                                               4654967986887
-                                               4564679986453
-                                               1224686865563
-                                               2546548887735
-                                               4322674655533""");
-        var day = new Day17() {protected String getData() {return "";}};
-        System.out.println(day.part1(input));
+    static void main() {
+      var day = new Day17() {
+        protected String getData() {
+          return """
+              2413432311323
+              3215453535623
+              3255245654254
+              3446585845452
+              4546657867536
+              1438598798454
+              4457876987766
+              3637877979653
+              4654967986887
+              4564679986453
+              1224686865563
+              2546548887735
+              4322674655533""";
+        }
+      };
+      day.run("102", "");
     }
 }

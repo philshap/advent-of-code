@@ -41,4 +41,14 @@ public class Day3 extends Day {
                     .sum();
     return String.valueOf(total);
   }
+
+  static void main() {
+    Day day = new Day3() {
+      @Override
+      protected String getData() {
+        return "xmul(2,4)&mul[3,7]!^don't()_mul(5,5)+mul(32,64](mul(11,8)undo()?mul(8,5))";
+      }
+    };
+    day.run("161", "48");
+  }
 }

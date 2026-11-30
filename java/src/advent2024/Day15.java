@@ -130,7 +130,7 @@ public class Day15 extends Day {
     return String.valueOf(gpsSum(Warehouse.fromData(data, true)));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     var day = new Day15() {
       @Override
       protected String getData() {
@@ -158,7 +158,6 @@ public class Day15 extends Day {
             v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^""";
       }
     };
-    System.out.println(day.part1().equals("10092"));
-    System.out.println(day.part2().equals("9021"));
+    day.run("10092", "9021");
   }
 }
