@@ -1,7 +1,6 @@
 # Advent of Code
 
-Solutions for [Advent of Code](https://adventofcode.com), one directory per year,
-consolidated from one-repo-per-year into a single monorepo with full git history.
+Solutions for [Advent of Code](https://adventofcode.com), one directory per year.
 
 | Year | Language | Where |
 |------|----------|-------|
