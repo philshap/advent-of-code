@@ -43,14 +43,9 @@ public class Main {
     dayNames.forEach(name -> {
       try {
         Class<?> dayClass = Class.forName(name);
-        Method main;
-        try {
-          main = dayClass.getDeclaredMethod("main");
-        } catch (NoSuchMethodException e) {
-          main = dayClass.getDeclaredMethod("main", String[].class);
-        }
+        Method main = dayClass.getDeclaredMethod("main");
         main.setAccessible(true);
-        main.invoke(null, main.getParameterCount() == 0 ? new Object[0] : new Object[]{null});
+        main.invoke(null);
       } catch (Exception e) {
         // days without a test main, or tests that can't run here, are skipped
       }

@@ -22,6 +22,7 @@ jobs:
       - name: Run tests
         run: |
           for year in 2015 2016 2017 2023 2024 2025 2026; do
+            echo $year:
             java -cp out aoc.common.Main $year test | tee -a output.log
           done
 
