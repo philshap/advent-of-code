@@ -57,4 +57,10 @@ public record Pos(int x, int y) {
   public boolean within(int x1, int x2, int y1, int y2) {
     return x1 <= x && x < x2 && y1 <= y && y < y2;
   }
+
+  // manhattan distance
+  public int distance(Pos other) {
+    Pos difference = minus(other);
+    return Math.abs(difference.x()) + Math.abs(difference.y());
+  }
 }

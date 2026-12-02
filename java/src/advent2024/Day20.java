@@ -47,11 +47,6 @@ public class Day20 extends Day {
       return path;
     }
 
-    int distance(Pos p1, Pos p2) {
-      Pos difference = p1.minus(p2);
-      return Math.abs(difference.x()) + Math.abs(difference.y());
-    }
-
     // Consider two positions on the path; for each position that's at least minSaved steps
     // ahead, see if its manhattan distance is within the allowed cheat size, and if the cost
     // savings is large enough after taking the distance into account.
@@ -60,7 +55,7 @@ public class Day20 extends Day {
       int count = 0;
       for (int i = 0; i < path.size() - minSaved; i++) {
         for (int j = i + minSaved; j < path.size(); j++) {
-          int cost = distance(path.get(i), path.get(j));
+          int cost = path.get(i).distance(path.get(j));
           if (cost <= cheatSize && ((j - i) - cost) >= minSaved) {
             count++;
           }
