@@ -35,17 +35,15 @@ public class Day5 extends Day {
 
   @Override
   protected String part1() {
-    List<String> buttons = Arrays.stream(data.trim().split(" ")).toList();
+    List<String> buttons = Arrays.stream(data.split(" ")).toList();
     Set<String> seen = new HashSet<>();
-    Queue<String> queue = new LinkedList<>();
-    queue.add("0");
+    List<String> micros = List.of("0");
     for (int i = 0; i < 3; i++) {
-      for (String micro : List.copyOf(queue)) {
-        buttons.stream()
-            .map(button -> press(micro, button))
-            .filter(seen::add)
-            .forEach(queue::add);
-      }
+      micros = micros.stream()
+          .flatMap(micro -> buttons.stream()
+              .map(button -> press(micro, button))
+              .filter(seen::add)
+          ).toList();
     }
     int sum = seen.stream().mapToInt(Integer::parseInt).sum();
     return String.valueOf(sum);
@@ -53,7 +51,7 @@ public class Day5 extends Day {
 
   @Override
   protected String part2() {
-    List<String> buttons = Arrays.stream(data.trim().split(" ")).toList();
+    List<String> buttons = Arrays.stream(data.split(" ")).toList();
     Set<String> seen = new HashSet<>();
     Queue<String> queue = new LinkedList<>();
     queue.add("0");
