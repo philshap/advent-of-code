@@ -40,10 +40,9 @@ public class Day5 extends Day {
     List<String> micros = List.of("0");
     for (int i = 0; i < 3; i++) {
       micros = micros.stream()
-          .flatMap(micro -> buttons.stream()
-              .map(button -> press(micro, button))
-              .filter(seen::add)
-          ).toList();
+          .flatMap(micro -> buttons.stream().map(button -> press(micro, button)))
+          .filter(seen::add)
+          .toList();
     }
     int sum = seen.stream().mapToInt(Integer::parseInt).sum();
     return String.valueOf(sum);
